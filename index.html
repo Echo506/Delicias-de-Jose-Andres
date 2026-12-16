@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es-CR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      GitHub Pages no permite configurar cabeceras HTTP, así que la CSP se aplica vía <meta>.
+      Nota: frame-ancestors y X-Frame-Options NO funcionan desde <meta>; requieren un proxy
+      (p. ej. Cloudflare) delante del sitio si se necesitan.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: https://images.unsplash.com; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self' https://wa.me; object-src 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="description" content="Las Delicias de Jose Andrés — Parrilla, Taquería & Burgers en la GAM. Arma tu pedido y envíalo por WhatsApp." />
+    <meta name="theme-color" content="#121212" />
+    <title>Las Delicias de Jose Andrés | Menú Oficial & Pedidos</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
