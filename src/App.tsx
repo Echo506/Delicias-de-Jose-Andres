@@ -58,9 +58,9 @@ const CONFIG = Object.freeze({
   ESLOGAN: "Parrilla, Taquería & Burgers • El Sabor de la GAM",
   WHATSAPP_NUMBER: "50686142899", // Formato internacional sin '+' (506 + 8 dígitos)
   TELEFONO_VISUAL: "8614-2899",
-  DIRECCION_RESTAURANTE: "Próximamente dirección exacta en la GAM, Costa Rica",
-  GOOGLE_MAPS_URL: "https://maps.google.com/?q=San+Jose+Costa+Rica",
-  WAZE_URL: "https://waze.com/ul?q=San+Jose+Costa+Rica",
+  DIRECCION_RESTAURANTE: "Desamparados, San José, Costa Rica (Plus Code: VWRJ+9X5)",
+  GOOGLE_MAPS_URL: "https://www.google.com/maps/search/?api=1&query=9.890886,-84.067529",
+  WAZE_URL: "https://waze.com/ul?ll=9.890886,-84.067529&navigate=yes",
   HORARIO: "Lunes a Domingo: 11:30 a.m. - 10:30 p.m.",
   // Mascota oficial fija (public/logo-jose-andres.webp). No se puede cambiar desde el sitio.
   LOGO_URL: "./logo-jose-andres.webp",
