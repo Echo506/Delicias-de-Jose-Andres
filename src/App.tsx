@@ -47,7 +47,6 @@ import {
   Info,
   CreditCard,
   Store,
-  Bike,
   ShieldCheck
 } from 'lucide-react';
 
@@ -811,20 +810,20 @@ export default function App() {
       return;
     }
 
-    const allowedDeliveryMethods = ["Retiro en local", "Express propio", "Envío por App externa"];
+    const allowedDeliveryMethods = ["Retiro en local", "Envío por App externa"];
     const safeDelivery = allowedDeliveryMethods.includes(deliveryMethod)
       ? deliveryMethod
       : "Retiro en local";
 
     if (
-      (safeDelivery === "Express propio" || safeDelivery === "Envío por App externa") &&
+      safeDelivery === "Envío por App externa" &&
       cleanAddress.length < 5
     ) {
       setCheckoutError("Por favor indica tu dirección exacta o punto de entrega.");
       return;
     }
 
-    const allowedPayments = ["SINPE Móvil", "Efectivo", "Tarjeta"];
+    const allowedPayments = ["SINPE Móvil", "Efectivo"];
     const safePayment = allowedPayments.includes(paymentMethod)
       ? paymentMethod
       : "SINPE Móvil";
@@ -851,8 +850,8 @@ export default function App() {
       `🍔 *DETALLE DEL PEDIDO:*`,
       lineasProductos,
       `----------------------------------------`,
-      `💰 *TOTAL ESTIMADO: ${formatColones(totalAmount)}*`,
-      `_(Precios incluyen impuestos. Costo de envío según distancia/app)_`,
+      `💰 *TOTAL: ${formatColones(totalAmount)}*`,
+      `_(Precios incluyen impuestos)_`,
       ``,
       `¡Hola! Quisiera confirmar mi orden en ${CONFIG.NOMBRE_RESTAURANTE}. ¡Gracias!`
     ]
@@ -1811,11 +1810,6 @@ export default function App() {
                             icon: Store
                           },
                           {
-                            id: "Express propio",
-                            label: "Express propio (GAM)",
-                            icon: Bike
-                          },
-                          {
                             id: "Envío por App externa",
                             label: "Envío por App externa (Uber / inDrive)",
                             icon: Truck
@@ -1913,8 +1907,8 @@ export default function App() {
                         <CreditCard className="w-3.5 h-3.5 text-amber-400" />
                         Método de Pago
                       </label>
-                      <div className="grid grid-cols-3 gap-2">
-                        {["SINPE Móvil", "Efectivo", "Tarjeta"].map((metodo) => (
+                      <div className="grid grid-cols-2 gap-2">
+                        {["SINPE Móvil", "Efectivo"].map((metodo) => (
                           <button
                             key={metodo}
                             type="button"
