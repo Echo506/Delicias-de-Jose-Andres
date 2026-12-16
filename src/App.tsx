@@ -45,6 +45,7 @@ import {
   ChefHat,
   MessageSquarePlus,
   Info,
+  CreditCard,
   Store,
   ShieldCheck
 } from 'lucide-react';
@@ -666,6 +667,7 @@ export default function App() {
   const [customerName, setCustomerName] = useState("");
   const [deliveryMethod, setDeliveryMethod] = useState("Retiro en local");
   const [customerAddress, setCustomerAddress] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState("SINPE Móvil");
   const [checkoutError, setCheckoutError] = useState("");
   const [lastOrderTimestamp, setLastOrderTimestamp] = useState(0);
 
@@ -821,6 +823,11 @@ export default function App() {
       return;
     }
 
+    const allowedPayments = ["SINPE Móvil", "Efectivo"];
+    const safePayment = allowedPayments.includes(paymentMethod)
+      ? paymentMethod
+      : "SINPE Móvil";
+
     setCheckoutError("");
     setLastOrderTimestamp(now);
 
@@ -838,6 +845,7 @@ export default function App() {
       `👤 *Cliente:* ${cleanName}`,
       `🛵 *Modalidad:* ${safeDelivery}`,
       cleanAddress ? `📍 *Dirección entrega:* ${cleanAddress}` : null,
+      `💳 *Método de pago:* ${safePayment}`,
       `----------------------------------------`,
       `🍔 *DETALLE DEL PEDIDO:*`,
       lineasProductos,
@@ -1893,6 +1901,29 @@ export default function App() {
                         />
                       </div>
                     )}
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-stone-300 flex items-center gap-1.5">
+                        <CreditCard className="w-3.5 h-3.5 text-amber-400" />
+                        Método de Pago
+                      </label>
+                      <div className="grid grid-cols-2 gap-2">
+                        {["SINPE Móvil", "Efectivo"].map((metodo) => (
+                          <button
+                            key={metodo}
+                            type="button"
+                            onClick={() => setPaymentMethod(metodo)}
+                            className={`py-2 px-2 rounded-xl border text-xs font-bold transition-all ${
+                              paymentMethod === metodo
+                                ? "bg-amber-500 text-black border-amber-400"
+                                : "bg-[#121212] text-stone-400 border-stone-800 hover:text-white"
+                            }`}
+                          >
+                            {metodo}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
 
                     {checkoutError && (
                       <p className="text-xs text-red-400 font-bold bg-red-950/60 border border-red-800/60 p-2.5 rounded-xl">
