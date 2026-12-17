@@ -72,12 +72,12 @@ const CONFIG = Object.freeze({
       imageUrl: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85",
       categoriaRelacionada: "hamburguesas",
       destacados: Object.freeze([
-        "Hamburguesa Sencilla — ₡3.400",
-        "Hamburguesa Doble Queso — ₡4.800",
-        "Hamburguesa Triple Bestia — ₡5.900",
-        "Hamburguesa Jose Andrés Especial — ₡5.500",
+        "Hamburguesa Sencilla — ₡4.500",
+        "Hamburguesa Doble Queso — ₡6.800",
+        "Hamburguesa Triple Bestia — ₡10.000",
+        "Hamburguesa Jose Andrés Especial — ₡6.400",
         "Hamburguesa con Churrasco — ₡6.200",
-        "Hamburguesa Junior — ₡2.800"
+        "Hamburguesa Junior — ₡3.300"
       ])
     }),
     Object.freeze({
@@ -87,11 +87,11 @@ const CONFIG = Object.freeze({
       imageUrl: "https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=1000&q=85",
       categoriaRelacionada: "texmex",
       destacados: Object.freeze([
-        "Quesadillas Cargadas desde — ₡3.200",
-        "Quesadilla Res en Fajitas — ₡4.900",
-        "Burritos Gigantes desde — ₡3.900",
-        "Tacos Fritos Maíz / Harina — ₡2.600 / ₡2.800",
-        "Taco de Alambre con Queso — ₡4.200"
+        "Quesadillas Cargadas desde — ₡4.300",
+        "Quesadilla Res en Fajitas — ₡6.000",
+        "Burritos Gigantes desde — ₡6.300",
+        "Tacos Fritos Maíz / Harina — ₡3.900 / ₡4.100",
+        "Taco de Alambre con Queso — ₡6.300"
       ])
     }),
     Object.freeze({
@@ -101,12 +101,12 @@ const CONFIG = Object.freeze({
       imageUrl: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85",
       categoriaRelacionada: "parrilla",
       destacados: Object.freeze([
-        "Parrillada Personal — ₡6.800",
-        "Parrillada para 2 Personas — ₡14.500",
-        "Parrillada Familiar (4 Pers.) — ₡24.500",
-        "Mega Parrillada Jose Andrés — ₡28.500",
-        "Churrascos 300g desde — ₡9.800",
-        "Pinchos al Carbón desde — ₡2.200"
+        "Parrillada Personal — ₡9.100",
+        "Parrillada para 2 Personas — ₡16.800",
+        "Parrillada Familiar (4 Pers.) — ₡31.700",
+        "Mega Parrillada Jose Andrés — ₡40.400",
+        "Churrascos 300g desde — ₡8.100",
+        "Pinchos al Carbón desde — ₡2.600"
       ])
     })
   ])
@@ -192,33 +192,33 @@ const CATALOGO = deepFreeze([
           {
             id: "burg-junior",
             nombre: "Hamburguesa Junior",
-            precio: 2800,
+            precio: 3300,
             descripcion: "Carne 100g, queso cheddar derretido, salsas tradicionales y papas fritas."
           },
           {
             id: "burg-sencilla",
             nombre: "Hamburguesa Sencilla",
-            precio: 3400,
+            precio: 4500,
             descripcion: "Carne 150g a la parrilla, queso cheddar, lechuga fresca, tomate, salsas de la casa y papas fritas."
           },
           {
             id: "burg-doble",
             nombre: "Hamburguesa Doble Queso",
-            precio: 4800,
+            precio: 6800,
             tag: "Favorita",
             descripcion: "Doble carne 300g, doble queso cheddar fundido, tocineta crujiente, lechuga, tomate, pepinillos y papas fritas."
           },
           {
             id: "burg-especial",
             nombre: "Hamburguesa Jose Andrés Especial",
-            precio: 5500,
+            precio: 6400,
             tag: "Especialidad de la Casa",
             descripcion: "Carne 150g, pollo desmechado marinado, costra de queso Edam fundido, tocineta, vegetales y papas fritas."
           },
           {
             id: "burg-triple",
             nombre: "Hamburguesa Triple Bestia",
-            precio: 5900,
+            precio: 10000,
             tag: "Para Gran Apetito",
             descripcion: "Triple carne 450g, triple queso cheddar, doble tocineta ahumada, cebolla caramelizada y papas fritas."
           },
@@ -248,26 +248,26 @@ const CATALOGO = deepFreeze([
           {
             id: "quesa-solo-queso",
             nombre: "Quesadilla Solo Queso",
-            precio: 3200,
+            precio: 4300,
             descripcion: "Doble porción de queso Edam y mozzarella fundido en tortilla grande de harina."
           },
           {
             id: "quesa-jamon",
             nombre: "Quesadilla Jamón y Queso",
-            precio: 3800,
+            precio: 5600,
             descripcion: "Jamón de pierna seleccionado y doble queso derretido."
           },
           {
             id: "quesa-pollo",
             nombre: "Quesadilla de Pollo en Fajitas",
-            precio: 4600,
+            precio: 6200,
             tag: "Muy Pedida",
             descripcion: "Fajitas de pechuga marinadas a la plancha, frijoles molidos de la casa y abundante queso fundido."
           },
           {
             id: "quesa-res",
             nombre: "Quesadilla de Res en Fajitas",
-            precio: 4900,
+            precio: 6000,
             tag: "Full Queso",
             descripcion: "Tiras de res jugosas en fajitas, frijoles molidos, chile dulce, cebolla y abundante queso fundido."
           }
@@ -280,19 +280,19 @@ const CATALOGO = deepFreeze([
           {
             id: "burrito-pollo",
             nombre: "Burrito de Pollo",
-            precio: 3900,
+            precio: 6300,
             descripcion: "Pollo desmechado, frijoles molidos, queso fundido, arroz sazonado, natilla y lechuga."
           },
           {
             id: "burrito-res",
             nombre: "Burrito de Res",
-            precio: 4500,
+            precio: 6500,
             descripcion: "Lomito picado, frijoles molidos, queso fundido, arroz, pico de gallo y salsa."
           },
           {
             id: "burrito-mixto",
             nombre: "Burrito Mixto Jose Andrés",
-            precio: 4900,
+            precio: 7200,
             tag: "Full Relleno",
             descripcion: "Res, pollo, tocineta crujiente, frijoles molidos, queso fundido, arroz y salsas de la casa."
           }
@@ -305,19 +305,19 @@ const CATALOGO = deepFreeze([
           {
             id: "taco-frito-maiz",
             nombre: "Tacos Fritos de Maíz",
-            precio: 2600,
+            precio: 3900,
             descripcion: "Prensadas de maíz crujientes rellenas de carne o pollo, repollo fresco, natilla y salsas."
           },
           {
             id: "taco-frito-harina",
             nombre: "Tacos Fritos de Harina",
-            precio: 2800,
+            precio: 4100,
             descripcion: "Prensadas de trigo fritas crujientes, carne o pollo desmechado, repollo, natilla y salsa."
           },
           {
             id: "taco-alambre",
             nombre: "Taco de Alambre con Queso",
-            precio: 4200,
+            precio: 6300,
             tag: "Especial",
             descripcion: "Carne de res salteada con chile dulce, cebolla, tocineta y abundante queso Edam fundido."
           }
@@ -340,27 +340,27 @@ const CATALOGO = deepFreeze([
           {
             id: "parrilla-personal",
             nombre: "Parrillada Personal",
-            precio: 6800,
+            precio: 9100,
             descripcion: "Corte de res, chuleta de cerdo, pollo, chorizo, yuca frita, frijoles, tortillas y pico de gallo."
           },
           {
             id: "parrilla-2",
             nombre: "Parrillada para 2 Personas",
-            precio: 14500,
+            precio: 16800,
             tag: "Para Compartir",
             descripcion: "Cortes de res, pechuga de pollo, chuleta, chorizos, patacones, yuca, frijoles, tortillas y chimichurri."
           },
           {
             id: "parrilla-4",
             nombre: "Parrillada Familiar (4 Personas)",
-            precio: 24500,
+            precio: 31700,
             tag: "Familiar",
             descripcion: "4 cortes de res, 4 chuletas, 4 pechugas, 4 chorizos, patacones, yuca frita, frijoles, tortillas y chimichurri."
           },
           {
             id: "parrilla-mega",
             nombre: "Mega Parrillada Jose Andrés",
-            precio: 28500,
+            precio: 40400,
             tag: "La Más Completa",
             descripcion: "Corte de lomo premium, res, cerdo, pollo, chorizo, salchichón, papas doradas, plátano maduro, yuca, tortillas, pico de gallo y chimichurri."
           }
@@ -373,19 +373,19 @@ const CATALOGO = deepFreeze([
           {
             id: "churrasco-ja",
             nombre: "Churrasco Jose Andrés",
-            precio: 9800,
+            precio: 8100,
             descripcion: "300g corte de lomo premium a las brasas, papas doradas, ensalada fresca, chimichurri y tortillas."
           },
           {
             id: "churrasco-jalapeno",
             nombre: "Churrasco Jalapeño",
-            precio: 10200,
+            precio: 8400,
             descripcion: "300g bañado en salsa cremosa de jalapeño, papas rústicas y ensalada fresca."
           },
           {
             id: "churrasco-queso",
             nombre: "Churrasco con Queso Fundido",
-            precio: 10500,
+            precio: 9300,
             tag: "Con Costra Edam",
             descripcion: "300g corte a las brasas con costra de queso Edam fundido, papas doradas y frijoles molidos."
           }
@@ -398,25 +398,25 @@ const CATALOGO = deepFreeze([
           {
             id: "pincho-cerdo",
             nombre: "Pinchos de Cerdo",
-            precio: 2200,
+            precio: 2600,
             descripcion: "Brocheta de cerdo marinada con chile dulce, cebolla y tortilla."
           },
           {
             id: "pincho-pollo",
             nombre: "Pinchos de Pollo",
-            precio: 2200,
+            precio: 3000,
             descripcion: "Brocheta de pechuga jugosa con vegetales a la parrilla y tortilla."
           },
           {
             id: "pincho-res",
             nombre: "Pinchos de Res",
-            precio: 2800,
+            precio: 3300,
             descripcion: "Brocheta de lomito tierno con chimichurri artesanal y tortilla."
           },
           {
             id: "pincho-mixto",
             nombre: "Pincho Mixto Especial",
-            precio: 3200,
+            precio: 3600,
             tag: "4 Carnes",
             descripcion: "Combinación de res, cerdo, pollo, chorizo artesanal y tortilla."
           }
@@ -439,25 +439,25 @@ const CATALOGO = deepFreeze([
           {
             id: "extra-queso",
             nombre: "Queso fundido extra",
-            precio: 800,
+            precio: 2000,
             descripcion: "Porción adicional de queso fundido tipo Edam/cheddar."
           },
           {
             id: "extra-tocineta",
             nombre: "Tocineta extra (2 tiras)",
-            precio: 900,
+            precio: 1600,
             descripcion: "Dos tiras de tocineta ahumada dorada y crujiente."
           },
           {
             id: "extra-bebida",
             nombre: "Bebida natural / refresco",
-            precio: 1200,
+            precio: 1700,
             descripcion: "Refresco frío o bebida natural del día (indica sabor en notas)."
           },
           {
             id: "extra-papas",
             nombre: "Porción de Papas Fritas Grandes",
-            precio: 1800,
+            precio: 1500,
             descripcion: "Papas fritas doradas y crujientes con salsa de tomate."
           }
         ]
