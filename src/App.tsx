@@ -58,6 +58,8 @@ const CONFIG = Object.freeze({
   NOMBRE_RESTAURANTE: "Las Delicias de Jose Andrés",
   ESLOGAN: "Parrilla, Taquería & Burgers • El Sabor de la GAM",
   WHATSAPP_NUMBER: "50686142899", // Formato internacional sin '+' (506 + 8 dígitos)
+  // Número fijo para pruebas del bot. Solo se usa al abrir el sitio con ?prueba=1
+  WHATSAPP_NUMBER_PRUEBAS: "50672689976",
   TELEFONO_VISUAL: "8614-2899",
   DIRECCION_RESTAURANTE: "Desamparados, San José, Costa Rica (Plus Code: VWRJ+9X5)",
   GOOGLE_MAPS_URL: "https://maps.app.goo.gl/mMpW6LnLNyNp2LUC6",
@@ -112,6 +114,15 @@ const CONFIG = Object.freeze({
     })
   ])
 });
+
+// Modo prueba: solo se activa con ?prueba=1 y solo cambia al número fijo de pruebas.
+const IS_TEST_MODE = (() => {
+  try {
+    return new URLSearchParams(window.location.search).get("prueba") === "1";
+  } catch {
+    return false;
+  }
+})();
 
 // ============================================================================
 // 2. UTILIDADES DE CIBERSEGURIDAD (OWASP / APPSEC)
@@ -849,6 +860,7 @@ export default function App() {
       .join("\n");
 
     const mensaje = [
+      IS_TEST_MODE ? `🧪 *PEDIDO DE PRUEBA*` : null,
       `🔥 *NUEVO PEDIDO - ${CONFIG.NOMBRE_RESTAURANTE.toUpperCase()}* 🔥`,
       `----------------------------------------`,
       `🧾 *Código de pedido:* ${orderCode}`,
@@ -869,7 +881,8 @@ export default function App() {
       .filter(Boolean)
       .join("\n");
 
-    const safePhone = CONFIG.WHATSAPP_NUMBER.replace(/\D/g, "");
+    const targetPhone = IS_TEST_MODE ? CONFIG.WHATSAPP_NUMBER_PRUEBAS : CONFIG.WHATSAPP_NUMBER;
+    const safePhone = targetPhone.replace(/\D/g, "");
     const whatsappUrl = `https://wa.me/${safePhone}?text=${encodeURIComponent(mensaje)}`;
 
     if (!isSafeExternalUrl(whatsappUrl)) {
@@ -1963,6 +1976,11 @@ export default function App() {
             {/* Pie fijo del Drawer con Total y Botón de WhatsApp */}
             {hydratedCart.length > 0 && (
               <div className="p-4 bg-[#121212] border-t border-stone-800 space-y-3">
+                {IS_TEST_MODE && (
+                  <div className="px-3 py-2 rounded-xl bg-sky-950/70 border border-sky-500/60 text-sky-200 text-xs font-bold text-center">
+                    🧪 Modo prueba: el pedido se enviará al 7268-9976
+                  </div>
+                )}
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-stone-400 font-semibold">
                     Total a pagar (IVA inc.):
