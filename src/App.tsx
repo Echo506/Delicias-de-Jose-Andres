@@ -47,7 +47,8 @@ import {
   Info,
   CreditCard,
   Store,
-  ShieldCheck
+  ShieldCheck,
+  Bike
 } from 'lucide-react';
 
 // ============================================================================
@@ -811,13 +812,13 @@ export default function App() {
       return;
     }
 
-    const allowedDeliveryMethods = ["Retiro en local", "Envío por App externa"];
+    const allowedDeliveryMethods = ["Retiro en local", "Envío por App externa", "Envío coordinado por el restaurante"];
     const safeDelivery = allowedDeliveryMethods.includes(deliveryMethod)
       ? deliveryMethod
       : "Retiro en local";
 
     if (
-      safeDelivery === "Envío por App externa" &&
+      safeDelivery !== "Retiro en local" &&
       cleanAddress.length < 5
     ) {
       setCheckoutError("Por favor indica tu dirección exacta o punto de entrega.");
@@ -832,6 +833,13 @@ export default function App() {
     setCheckoutError("");
     setLastOrderTimestamp(now);
 
+    // Código de pedido único (WEB-XXXXXX) para que el bot y el personal identifiquen la orden web.
+    const ORDER_CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    const randomBytes = new Uint8Array(6);
+    window.crypto.getRandomValues(randomBytes);
+    const orderCode =
+      "WEB-" + Array.from(randomBytes, (b) => ORDER_CODE_CHARS[b % ORDER_CODE_CHARS.length]).join("");
+
     const lineasProductos = hydratedCart
       .map((item, idx) => {
         const subtotalStr = formatColones(item.subtotal);
@@ -843,9 +851,11 @@ export default function App() {
     const mensaje = [
       `🔥 *NUEVO PEDIDO - ${CONFIG.NOMBRE_RESTAURANTE.toUpperCase()}* 🔥`,
       `----------------------------------------`,
+      `🧾 *Código de pedido:* ${orderCode}`,
       `👤 *Cliente:* ${cleanName}`,
       `🛵 *Modalidad:* ${safeDelivery}`,
-      cleanAddress ? `📍 *Dirección entrega:* ${cleanAddress}` : null,
+      safeDelivery !== "Retiro en local" && cleanAddress ? `📍 *Dirección entrega:* ${cleanAddress}` : null,
+      safeDelivery === "Envío coordinado por el restaurante" ? `🚚 _El costo del envío se confirma por WhatsApp._` : null,
       `💳 *Método de pago:* ${safePayment}`,
       `----------------------------------------`,
       `🍔 *DETALLE DEL PEDIDO:*`,
@@ -1814,6 +1824,11 @@ export default function App() {
                             id: "Envío por App externa",
                             label: "Envío por App externa (Uber / inDrive)",
                             icon: Truck
+                          },
+                          {
+                            id: "Envío coordinado por el restaurante",
+                            label: "Que el restaurante coordine el envío (costo aparte)",
+                            icon: Bike
                           }
                         ].map((opt) => {
                           const IconComp = opt.icon;
@@ -1884,6 +1899,15 @@ export default function App() {
                             inDrive Fletes <ExternalLink className="w-3 h-3" />
                           </a>
                         </div>
+                      </div>
+                    )}
+
+                    {deliveryMethod === "Envío coordinado por el restaurante" && (
+                      <div className="p-3.5 rounded-xl bg-[#121212] border border-amber-500/40">
+                        <p className="text-xs text-stone-300 leading-relaxed">
+                          <strong className="text-amber-400">Nosotros coordinamos tu envío.</strong>{" "}
+                          Indica tu dirección exacta; te confirmamos el costo del envío por WhatsApp según la distancia.
+                        </p>
                       </div>
                     )}
 
