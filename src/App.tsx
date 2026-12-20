@@ -65,6 +65,8 @@ const CONFIG = Object.freeze({
   TELEFONO_SECUNDARIO_TEL: "+50686142899",
   // Los pedidos armados en el carrito de la web llegan directo a cocina.
   WHATSAPP_COCINA: "50686142899",
+  // Número para pagos por SINPE Móvil.
+  SINPE_NUMERO: "8630-4793",
   MENSAJE_ATENCION: "¡Hola! Quiero hacer un pedido en Las Delicias de Jose Andrés.",
   DIRECCION_RESTAURANTE: "Desamparados, San José, Costa Rica (Plus Code: VWRJ+9X5)",
   GOOGLE_MAPS_URL: "https://maps.app.goo.gl/mMpW6LnLNyNp2LUC6",
@@ -884,6 +886,9 @@ export default function App() {
       `💰 *TOTAL: ${formatColones(totalAmount)}*`,
       `_(Precios incluyen impuestos)_`,
       ``,
+      safePayment === "SINPE Móvil" ? `📲 *SINPE Móvil:* ${CONFIG.SINPE_NUMERO}` : null,
+      safePayment === "SINPE Móvil" ? `📎 *Adjunto el comprobante SINPE en este chat para iniciar la orden.*` : null,
+      ``,
       `¡Hola! Quisiera confirmar mi orden en ${CONFIG.NOMBRE_RESTAURANTE}. ¡Gracias!`
     ]
       .filter(Boolean)
@@ -1580,7 +1585,7 @@ export default function App() {
                   <span className="text-amber-400 font-black text-lg">1.</span>
                   <h3 className="font-bold text-sm text-white">Envía tu pedido</h3>
                   <p className="text-xs text-stone-400">
-                    Confirma tu orden por WhatsApp y realiza el pago por SINPE Móvil.
+                    Confirma tu orden por WhatsApp, paga por SINPE Móvil al {CONFIG.SINPE_NUMERO} y adjunta el comprobante para iniciar tu orden.
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-[#121212] border border-stone-800 space-y-1">
@@ -2003,6 +2008,12 @@ export default function App() {
                           </button>
                         ))}
                       </div>
+                      {paymentMethod === "SINPE Móvil" && (
+                        <p className="text-[11px] text-amber-200 bg-amber-950/40 border border-amber-700/50 rounded-xl p-2.5 leading-relaxed">
+                          📲 Paga por SINPE Móvil al <strong className="text-amber-400">{CONFIG.SINPE_NUMERO}</strong> y{" "}
+                          <strong>adjunta el comprobante en el chat de WhatsApp</strong> para iniciar tu orden.
+                        </p>
+                      )}
                     </div>
 
                     {checkoutError && (
