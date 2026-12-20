@@ -63,6 +63,8 @@ const CONFIG = Object.freeze({
   // Línea secundaria del restaurante (llamadas y consultas).
   TELEFONO_SECUNDARIO: "8614-2899",
   TELEFONO_SECUNDARIO_TEL: "+50686142899",
+  // Los pedidos armados en el carrito de la web llegan directo a cocina.
+  WHATSAPP_COCINA: "50686142899",
   MENSAJE_ATENCION: "¡Hola! Quiero hacer un pedido en Las Delicias de Jose Andrés.",
   DIRECCION_RESTAURANTE: "Desamparados, San José, Costa Rica (Plus Code: VWRJ+9X5)",
   GOOGLE_MAPS_URL: "https://maps.app.goo.gl/mMpW6LnLNyNp2LUC6",
@@ -887,7 +889,7 @@ export default function App() {
       .filter(Boolean)
       .join("\n");
 
-    const safePhone = CONFIG.WHATSAPP_NUMBER.replace(/\D/g, "");
+    const safePhone = CONFIG.WHATSAPP_COCINA.replace(/\D/g, "");
     const whatsappUrl = `https://wa.me/${safePhone}?text=${encodeURIComponent(mensaje)}`;
 
     if (!isSafeExternalUrl(whatsappUrl)) {
@@ -1003,7 +1005,7 @@ export default function App() {
                   </h1>
 
                   <p className="text-stone-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-                    Hamburguesas artesanales con papas, quesadillas cargadas, tacos fritos prensados y parrilladas al carbón. Arma tu orden y envíala a nuestro WhatsApp de Atención al Cliente: ahí tomamos tu pedido al instante.
+                    Hamburguesas artesanales con papas, quesadillas cargadas, tacos fritos prensados y parrilladas al carbón. Arma tu orden en la página y llega directo a cocina, o escríbele a nuestra Atención al Cliente por WhatsApp.
                   </p>
 
                   {/* Botones principales del Hero */}
@@ -1128,21 +1130,36 @@ export default function App() {
                 <div className="space-y-1.5">
                   <div className="inline-flex items-center gap-1.5 text-emerald-400 text-xs font-bold uppercase">
                     <MessageSquarePlus className="w-4 h-4" />
-                    Atención al Cliente • Canal oficial de pedidos
+                    Pedidos por WhatsApp
                   </div>
                   <h3 className="text-lg font-extrabold text-white">
-                    Pedidos por WhatsApp al {CONFIG.TELEFONO_VISUAL}
+                    Dos formas de hacer tu pedido
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-400">
-                    Nuestro agente de Atención al Cliente toma tu orden por este número. Arma tu carrito y envíalo con un clic.
-                  </p>
+                  <ul className="text-xs sm:text-sm text-stone-400 space-y-1">
+                    <li>
+                      <strong className="text-white">Por chat:</strong> Atención al Cliente te toma la orden al{" "}
+                      <strong className="text-emerald-400">{CONFIG.TELEFONO_VISUAL}</strong>.
+                    </li>
+                    <li>
+                      <strong className="text-white">Desde la página:</strong> arma tu carrito y tu pedido llega directo a cocina.
+                    </li>
+                  </ul>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <button
-                    onClick={() => setIsCartOpen(true)}
+                  <a
+                    href={ATENCION_CLIENTE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition-all"
                   >
-                    <ShoppingBag className="w-4 h-4" />
+                    <MessageSquarePlus className="w-4 h-4" />
+                    Chatear con Atención al Cliente
+                  </a>
+                  <button
+                    onClick={() => setIsCartOpen(true)}
+                    className="px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-white border border-stone-600 text-xs sm:text-sm font-bold flex items-center gap-2 transition-all"
+                  >
+                    <ShoppingBag className="w-4 h-4 text-amber-400" />
                     Abrir Mi Carrito ({totalItems})
                   </button>
                 </div>
@@ -2020,10 +2037,10 @@ export default function App() {
                   className="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm shadow-lg shadow-emerald-950/50 flex items-center justify-center gap-2 transition-all active:scale-98"
                 >
                   <Send className="w-4 h-4" />
-                  Enviar Pedido a Atención al Cliente
+                  Enviar Pedido por WhatsApp
                 </button>
                 <p className="text-[11px] text-center text-stone-400">
-                  Tu orden se envía por WhatsApp al <strong className="text-emerald-400">{CONFIG.TELEFONO_VISUAL}</strong>, donde Atención al Cliente la confirma.
+                  Tu pedido llega directo a cocina por WhatsApp al <strong className="text-emerald-400">{CONFIG.TELEFONO_SECUNDARIO}</strong>.
                 </p>
               </div>
             )}
