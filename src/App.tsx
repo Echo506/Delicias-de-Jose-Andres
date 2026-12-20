@@ -59,7 +59,7 @@ const CONFIG = Object.freeze({
   ESLOGAN: "Parrilla, Taquería & Burgers • El Sabor de la GAM",
   WHATSAPP_NUMBER: "50686142899", // Formato internacional sin '+' (506 + 8 dígitos)
   // Número fijo para pruebas del bot. Solo se usa al abrir el sitio con ?prueba=1
-  WHATSAPP_NUMBER_PRUEBAS: "50672689976",
+  WHATSAPP_NUMBER_PRUEBAS: "50672689967",
   TELEFONO_VISUAL: "8614-2899",
   DIRECCION_RESTAURANTE: "Desamparados, San José, Costa Rica (Plus Code: VWRJ+9X5)",
   GOOGLE_MAPS_URL: "https://maps.app.goo.gl/mMpW6LnLNyNp2LUC6",
@@ -1978,7 +1978,7 @@ export default function App() {
               <div className="p-4 bg-[#121212] border-t border-stone-800 space-y-3">
                 {IS_TEST_MODE && (
                   <div className="px-3 py-2 rounded-xl bg-sky-950/70 border border-sky-500/60 text-sky-200 text-xs font-bold text-center">
-                    🧪 Modo prueba: el pedido se enviará al 7268-9976
+                    🧪 Modo prueba: el pedido se enviará al 7268-9967
                   </div>
                 )}
                 <div className="flex items-center justify-between">
