@@ -57,10 +57,13 @@ import {
 const CONFIG = Object.freeze({
   NOMBRE_RESTAURANTE: "Las Delicias de Jose Andrés",
   ESLOGAN: "Parrilla, Taquería & Burgers • El Sabor de la GAM",
-  WHATSAPP_NUMBER: "50686142899", // Formato internacional sin '+' (506 + 8 dígitos)
-  // Número fijo para pruebas del bot. Solo se usa al abrir el sitio con ?prueba=1
-  WHATSAPP_NUMBER_PRUEBAS: "50672689967",
-  TELEFONO_VISUAL: "8614-2899",
+  // Canal principal de pedidos: Atención al Cliente (asistente de WhatsApp). Formato internacional sin '+'.
+  WHATSAPP_NUMBER: "50672689967",
+  TELEFONO_VISUAL: "7268-9967",
+  // Línea secundaria del restaurante (llamadas y consultas).
+  TELEFONO_SECUNDARIO: "8614-2899",
+  TELEFONO_SECUNDARIO_TEL: "+50686142899",
+  MENSAJE_ATENCION: "¡Hola! Quiero hacer un pedido en Las Delicias de Jose Andrés.",
   DIRECCION_RESTAURANTE: "Desamparados, San José, Costa Rica (Plus Code: VWRJ+9X5)",
   GOOGLE_MAPS_URL: "https://maps.app.goo.gl/mMpW6LnLNyNp2LUC6",
   WAZE_URL: "https://waze.com/ul?ll=9.890886,-84.067529&navigate=yes",
@@ -123,6 +126,9 @@ const IS_TEST_MODE = (() => {
     return false;
   }
 })();
+
+// Enlace directo al canal de Atención al Cliente (mensaje inicial prellenado).
+const ATENCION_CLIENTE_URL = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(CONFIG.MENSAJE_ATENCION)}`;
 
 // ============================================================================
 // 2. UTILIDADES DE CIBERSEGURIDAD (OWASP / APPSEC)
@@ -881,8 +887,7 @@ export default function App() {
       .filter(Boolean)
       .join("\n");
 
-    const targetPhone = IS_TEST_MODE ? CONFIG.WHATSAPP_NUMBER_PRUEBAS : CONFIG.WHATSAPP_NUMBER;
-    const safePhone = targetPhone.replace(/\D/g, "");
+    const safePhone = CONFIG.WHATSAPP_NUMBER.replace(/\D/g, "");
     const whatsappUrl = `https://wa.me/${safePhone}?text=${encodeURIComponent(mensaje)}`;
 
     if (!isSafeExternalUrl(whatsappUrl)) {
@@ -998,7 +1003,7 @@ export default function App() {
                   </h1>
 
                   <p className="text-stone-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-                    Hamburguesas artesanales con papas, quesadillas cargadas, tacos fritos prensados y parrilladas al carbón. Arma tu orden y envíala directo a nuestro WhatsApp.
+                    Hamburguesas artesanales con papas, quesadillas cargadas, tacos fritos prensados y parrilladas al carbón. Arma tu orden y envíala a nuestro WhatsApp de Atención al Cliente: ahí tomamos tu pedido al instante.
                   </p>
 
                   {/* Botones principales del Hero */}
@@ -1018,7 +1023,21 @@ export default function App() {
                       <ImageIcon className="w-4 h-4" />
                       Ver Menú Visual (Flyers)
                     </button>
+
+                    <a
+                      href={ATENCION_CLIENTE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-950/40 flex items-center gap-2 transition-all active:scale-95"
+                    >
+                      <MessageSquarePlus className="w-4 h-4" />
+                      Pedir por WhatsApp
+                    </a>
                   </div>
+
+                  <p className="pt-1 text-xs sm:text-sm text-emerald-300 font-bold">
+                    📲 Pedidos y Atención al Cliente: WhatsApp {CONFIG.TELEFONO_VISUAL}
+                  </p>
                 </div>
               </div>
             </section>
@@ -1111,23 +1130,41 @@ export default function App() {
               <div className="rounded-2xl bg-gradient-to-r from-[#1E1E1E] to-[#17241B] border border-stone-800 p-5 flex flex-col justify-between gap-4">
                 <div className="space-y-1.5">
                   <div className="inline-flex items-center gap-1.5 text-emerald-400 text-xs font-bold uppercase">
-                    <Phone className="w-4 h-4" />
-                    Atención Directa por WhatsApp
+                    <MessageSquarePlus className="w-4 h-4" />
+                    Atención al Cliente • Canal oficial de pedidos
                   </div>
                   <h3 className="text-lg font-extrabold text-white">
-                    Pedidos al {CONFIG.TELEFONO_VISUAL}
+                    Pedidos por WhatsApp al {CONFIG.TELEFONO_VISUAL}
                   </h3>
                   <p className="text-xs sm:text-sm text-stone-400">
-                    Agrega tus platillos al carrito y genera tu orden lista para enviar sin esperas ni llamadas.
+                    Nuestro agente de Atención al Cliente toma tu orden por este número: escríbele directamente o envía tu carrito desde la página.
                   </p>
                 </div>
-                <button
-                  onClick={() => setIsCartOpen(true)}
-                  className="w-full sm:w-auto self-start px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition-all"
-                >
-                  <ShoppingBag className="w-4 h-4" />
-                  Abrir Mi Carrito ({totalItems})
-                </button>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href={ATENCION_CLIENTE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition-all"
+                  >
+                    <MessageSquarePlus className="w-4 h-4" />
+                    Escribir a Atención al Cliente
+                  </a>
+                  <button
+                    onClick={() => setIsCartOpen(true)}
+                    className="px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-white border border-stone-600 text-xs sm:text-sm font-bold flex items-center gap-2 transition-all"
+                  >
+                    <ShoppingBag className="w-4 h-4 text-amber-400" />
+                    Abrir Mi Carrito ({totalItems})
+                  </button>
+                </div>
+                <p className="text-[11px] text-stone-500 flex items-center gap-1.5">
+                  <Phone className="w-3.5 h-3.5" />
+                  Para llamadas y otras consultas:{" "}
+                  <a href={`tel:${CONFIG.TELEFONO_SECUNDARIO_TEL}`} className="text-stone-300 underline">
+                    {CONFIG.TELEFONO_SECUNDARIO}
+                  </a>
+                </p>
               </div>
             </section>
 
@@ -1978,7 +2015,7 @@ export default function App() {
               <div className="p-4 bg-[#121212] border-t border-stone-800 space-y-3">
                 {IS_TEST_MODE && (
                   <div className="px-3 py-2 rounded-xl bg-sky-950/70 border border-sky-500/60 text-sky-200 text-xs font-bold text-center">
-                    🧪 Modo prueba: el pedido se enviará al 7268-9967
+                    🧪 Modo prueba: el pedido llegará marcado como PEDIDO DE PRUEBA
                   </div>
                 )}
                 <div className="flex items-center justify-between">
@@ -1995,8 +2032,11 @@ export default function App() {
                   className="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm shadow-lg shadow-emerald-950/50 flex items-center justify-center gap-2 transition-all active:scale-98"
                 >
                   <Send className="w-4 h-4" />
-                  Enviar Pedido por WhatsApp
+                  Enviar Pedido a Atención al Cliente
                 </button>
+                <p className="text-[11px] text-center text-stone-400">
+                  Tu orden se envía por WhatsApp al <strong className="text-emerald-400">{CONFIG.TELEFONO_VISUAL}</strong>, donde Atención al Cliente la confirma.
+                </p>
               </div>
             )}
           </aside>
