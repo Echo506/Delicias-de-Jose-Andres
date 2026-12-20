@@ -1035,9 +1035,6 @@ export default function App() {
                     </a>
                   </div>
 
-                  <p className="pt-1 text-xs sm:text-sm text-emerald-300 font-bold">
-                    📲 Pedidos y Atención al Cliente: WhatsApp {CONFIG.TELEFONO_VISUAL}
-                  </p>
                 </div>
               </div>
             </section>
@@ -1137,24 +1134,15 @@ export default function App() {
                     Pedidos por WhatsApp al {CONFIG.TELEFONO_VISUAL}
                   </h3>
                   <p className="text-xs sm:text-sm text-stone-400">
-                    Nuestro agente de Atención al Cliente toma tu orden por este número: escríbele directamente o envía tu carrito desde la página.
+                    Nuestro agente de Atención al Cliente toma tu orden por este número. Arma tu carrito y envíalo con un clic.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <a
-                    href={ATENCION_CLIENTE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition-all"
-                  >
-                    <MessageSquarePlus className="w-4 h-4" />
-                    Escribir a Atención al Cliente
-                  </a>
                   <button
                     onClick={() => setIsCartOpen(true)}
-                    className="px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-white border border-stone-600 text-xs sm:text-sm font-bold flex items-center gap-2 transition-all"
+                    className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition-all"
                   >
-                    <ShoppingBag className="w-4 h-4 text-amber-400" />
+                    <ShoppingBag className="w-4 h-4" />
                     Abrir Mi Carrito ({totalItems})
                   </button>
                 </div>
