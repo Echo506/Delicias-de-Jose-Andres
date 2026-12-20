@@ -101,12 +101,12 @@ const CONFIG = Object.freeze({
       imageUrl: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85",
       categoriaRelacionada: "parrilla",
       destacados: Object.freeze([
-        "Parrillada Personal — ₡9.100",
-        "Parrillada para 2 Personas — ₡16.800",
-        "Parrillada Familiar (4 Pers.) — ₡31.700",
-        "Mega Parrillada Jose Andrés — ₡40.400",
-        "Churrascos 300g desde — ₡8.100",
-        "Pinchos al Carbón desde — ₡2.600"
+        "Parrillada Personal — ₡10.200",
+        "Parrillada para 2 Personas — ₡25.000",
+        "Parrillada Familiar (4 Pers.) — ₡50.000",
+        "Mega Parrillada Jose Andrés — ₡65.400",
+        "Churrascos 300g desde — ₡9.100",
+        "Pinchos al Carbón desde — ₡3.100"
       ])
     })
   ])
@@ -213,7 +213,7 @@ const CATALOGO = deepFreeze([
             nombre: "Hamburguesa Jose Andrés Especial",
             precio: 6400,
             tag: "Especialidad de la Casa",
-            descripcion: "Carne 150g, pollo desmechado marinado, costra de queso Edam fundido, tocineta, vegetales y papas fritas."
+            descripcion: "Carne 150g, filet de pollo marinado, costra de queso mozzarella fundido, tocineta y papas fritas."
           },
           {
             id: "burg-triple",
@@ -249,13 +249,13 @@ const CATALOGO = deepFreeze([
             id: "quesa-solo-queso",
             nombre: "Quesadilla Solo Queso",
             precio: 4300,
-            descripcion: "Doble porción de queso Edam y mozzarella fundido en tortilla grande de harina."
+            descripcion: "Doble porción de queso cheddar y mozzarella fundido en tortilla grande de harina."
           },
           {
             id: "quesa-jamon",
             nombre: "Quesadilla Jamón y Queso",
             precio: 5600,
-            descripcion: "Jamón de pierna seleccionado y doble queso derretido."
+            descripcion: "Jamón seleccionado y doble queso derretido."
           },
           {
             id: "quesa-pollo",
@@ -281,7 +281,7 @@ const CATALOGO = deepFreeze([
             id: "burrito-pollo",
             nombre: "Burrito de Pollo",
             precio: 6300,
-            descripcion: "Pollo desmechado, frijoles molidos, queso fundido, arroz sazonado, natilla y lechuga."
+            descripcion: "Fajitas de pollo a la plancha, frijoles molidos, queso fundido, arroz sazonado, natilla y lechuga."
           },
           {
             id: "burrito-res",
@@ -306,7 +306,7 @@ const CATALOGO = deepFreeze([
             id: "taco-frito-maiz",
             nombre: "Tacos Fritos de Maíz",
             precio: 3900,
-            descripcion: "Prensadas de maíz crujientes rellenas de carne o pollo, repollo fresco, natilla y salsas."
+            descripcion: "Prensadas de maíz crujientes rellenas de carne mechada, repollo fresco, natilla y salsas."
           },
           {
             id: "taco-frito-harina",
@@ -319,7 +319,7 @@ const CATALOGO = deepFreeze([
             nombre: "Taco de Alambre con Queso",
             precio: 6300,
             tag: "Especial",
-            descripcion: "Carne de res salteada con chile dulce, cebolla, tocineta y abundante queso Edam fundido."
+            descripcion: "Carne de res salteada con chile dulce, cebolla, tocineta y abundante queso mozzarella fundido."
           }
         ]
       }
@@ -340,29 +340,29 @@ const CATALOGO = deepFreeze([
           {
             id: "parrilla-personal",
             nombre: "Parrillada Personal",
-            precio: 9100,
-            descripcion: "Corte de res, chuleta de cerdo, pollo, chorizo, yuca frita, frijoles, tortillas y pico de gallo."
+            precio: 10200,
+            descripcion: "Corte de res, chuleta de cerdo, pollo, chorizo, salchichón, frijoles, tortillas y pico de gallo."
           },
           {
             id: "parrilla-2",
             nombre: "Parrillada para 2 Personas",
-            precio: 16800,
+            precio: 25000,
             tag: "Para Compartir",
-            descripcion: "Cortes de res, pechuga de pollo, chuleta, chorizos, patacones, yuca, frijoles, tortillas y chimichurri."
+            descripcion: "Cortes de res, pechuga de pollo, chuleta, chorizos, patacones, frijoles, tortillas y chimichurri."
           },
           {
             id: "parrilla-4",
             nombre: "Parrillada Familiar (4 Personas)",
-            precio: 31700,
+            precio: 50000,
             tag: "Familiar",
-            descripcion: "4 cortes de res, 4 chuletas, 4 pechugas, 4 chorizos, patacones, yuca frita, frijoles, tortillas y chimichurri."
+            descripcion: "4 cortes de res, 4 chuletas, 4 pechugas, 4 chorizos, patacones, frijoles, tortillas y chimichurri."
           },
           {
             id: "parrilla-mega",
             nombre: "Mega Parrillada Jose Andrés",
-            precio: 40400,
+            precio: 65400,
             tag: "La Más Completa",
-            descripcion: "Corte de lomo premium, res, cerdo, pollo, chorizo, salchichón, papas doradas, plátano maduro, yuca, tortillas, pico de gallo y chimichurri."
+            descripcion: "Corte de lomo premium 500g, res, cerdo 200g, pollo 500g, chorizo, salchichón, papas doradas, plátano maduro, yuca, tortillas, pico de gallo y chimichurri."
           }
         ]
       },
@@ -373,21 +373,21 @@ const CATALOGO = deepFreeze([
           {
             id: "churrasco-ja",
             nombre: "Churrasco Jose Andrés",
-            precio: 8100,
+            precio: 9100,
             descripcion: "300g corte de lomo premium a las brasas, papas doradas, ensalada fresca, chimichurri y tortillas."
           },
           {
             id: "churrasco-jalapeno",
             nombre: "Churrasco Jalapeño",
-            precio: 8400,
+            precio: 9400,
             descripcion: "300g bañado en salsa cremosa de jalapeño, papas rústicas y ensalada fresca."
           },
           {
             id: "churrasco-queso",
             nombre: "Churrasco con Queso Fundido",
             precio: 9300,
-            tag: "Con Costra Edam",
-            descripcion: "300g corte a las brasas con costra de queso Edam fundido, papas doradas y frijoles molidos."
+            tag: "Con Costra Mozzarella",
+            descripcion: "300g corte a las brasas con costra de queso mozzarella fundido, papas doradas y frijoles molidos."
           }
         ]
       },
@@ -398,25 +398,25 @@ const CATALOGO = deepFreeze([
           {
             id: "pincho-cerdo",
             nombre: "Pinchos de Cerdo",
-            precio: 2600,
+            precio: 3600,
             descripcion: "Brocheta de cerdo marinada con chile dulce, cebolla y tortilla."
           },
           {
             id: "pincho-pollo",
             nombre: "Pinchos de Pollo",
-            precio: 3000,
+            precio: 3100,
             descripcion: "Brocheta de pechuga jugosa con vegetales a la parrilla y tortilla."
           },
           {
             id: "pincho-res",
             nombre: "Pinchos de Res",
-            precio: 3300,
+            precio: 4300,
             descripcion: "Brocheta de lomito tierno con chimichurri artesanal y tortilla."
           },
           {
             id: "pincho-mixto",
             nombre: "Pincho Mixto Especial",
-            precio: 3600,
+            precio: 4600,
             tag: "4 Carnes",
             descripcion: "Combinación de res, cerdo, pollo, chorizo artesanal y tortilla."
           }
@@ -440,7 +440,7 @@ const CATALOGO = deepFreeze([
             id: "extra-queso",
             nombre: "Queso fundido extra",
             precio: 2000,
-            descripcion: "Porción adicional de queso fundido tipo Edam/cheddar."
+            descripcion: "Porción adicional de queso fundido tipo mozzarella/cheddar."
           },
           {
             id: "extra-tocineta",
@@ -452,7 +452,7 @@ const CATALOGO = deepFreeze([
             id: "extra-bebida",
             nombre: "Bebida natural / refresco",
             precio: 1700,
-            descripcion: "Refresco frío o bebida natural del día (indica sabor en notas)."
+            descripcion: "Refresco frío: Coca-Cola o bebida natural del día (mango)."
           },
           {
             id: "extra-papas",
