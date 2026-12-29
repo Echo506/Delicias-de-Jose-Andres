@@ -99,7 +99,7 @@ const CONFIG = Object.freeze({
       destacados: Object.freeze([
         "Quesadillas Cargadas desde — ₡3.600",
         "Quesadilla Res en Fajitas — ₡6.000",
-        "Burritos Gigantes desde — ₡5.500",
+        "Burritos Gigantes desde — ₡5.000",
         "Tacos Fritos Maíz / Harina — ₡3.900 / ₡3.600",
         "Taco de Alambre con Queso — ₡6.300"
       ])
@@ -302,7 +302,7 @@ const CATALOGO = deepFreeze([
           {
             id: "burrito-pollo",
             nombre: "Burrito de Pollo",
-            precio: 6300,
+            precio: 5000,
             descripcion: "Fajitas de pollo a la plancha, frijoles molidos, queso fundido, arroz sazonado, natilla y lechuga."
           },
           {
