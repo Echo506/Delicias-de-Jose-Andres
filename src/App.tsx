@@ -463,8 +463,8 @@ const CATALOGO = deepFreeze([
             nombre: "Hot dog",
             precio: 1500,
             tag: "Nuevo",
-            imagen: "./hot-dog.webp",
-            descripcion: "Salchicha, repollo, papitas tostadas y salsa de tomate."
+            imagen: "./hot-dog-3-salsas.webp",
+            descripcion: "Salchicha, repollo, papitas tostadas y tres salsas: tomate, mostaza y mayonesa."
           },
           {
             id: "extra-queso",
