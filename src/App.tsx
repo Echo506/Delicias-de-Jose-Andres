@@ -459,6 +459,14 @@ const CATALOGO = deepFreeze([
         subtitulo: "Personaliza tu orden",
         items: [
           {
+            id: "extra-hot-dog",
+            nombre: "Hot dog",
+            precio: 1500,
+            tag: "Nuevo",
+            imagen: "./hot-dog.webp",
+            descripcion: "Salchicha, repollo, papitas tostadas y salsa de tomate."
+          },
+          {
             id: "extra-queso",
             nombre: "Queso fundido extra",
             precio: 2000,
@@ -471,10 +479,16 @@ const CATALOGO = deepFreeze([
             descripcion: "Dos tiras de tocineta ahumada dorada y crujiente."
           },
           {
-            id: "extra-bebida",
-            nombre: "Bebida natural / refresco",
-            precio: 1700,
-            descripcion: "Refresco frío: Coca-Cola o bebida natural del día (mango)."
+            id: "extra-coca-250",
+            nombre: "Coca-Cola 250 ml",
+            precio: 500,
+            descripcion: "Gaseosa Coca-Cola fría de 250 ml."
+          },
+          {
+            id: "extra-fresco-mango",
+            nombre: "Fresco natural de mango",
+            precio: 500,
+            descripcion: "Bebida natural de mango, bien fría."
           },
           {
             id: "extra-papas",
@@ -1323,9 +1337,17 @@ export default function App() {
                       return (
                         <div
                           key={producto.id}
-                          className="rounded-2xl bg-[#1E1E1E] hover:bg-[#232323] border border-stone-800 hover:border-stone-700 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all shadow-md"
+                          className={`rounded-2xl bg-[#1E1E1E] hover:bg-[#232323] border border-stone-800 hover:border-stone-700 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all shadow-md${producto.imagen ? ' md:col-span-2' : ''}`}
                         >
                           <div className="space-y-2">
+                            {producto.imagen && (
+                              <img
+                                src={producto.imagen}
+                                alt={producto.nombre}
+                                loading="lazy"
+                                className="w-full aspect-[3/2] md:aspect-[5/2] object-cover rounded-xl border border-stone-800"
+                              />
+                            )}
                             <div className="flex items-start justify-between gap-3">
                               <h3 className="font-extrabold text-base sm:text-lg text-white leading-snug">
                                 {producto.nombre}
