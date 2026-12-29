@@ -86,7 +86,6 @@ const CONFIG = Object.freeze({
         "Hamburguesa Doble Queso — ₡4.800",
         "Hamburguesa Triple Bestia — ₡8.000",
         "Hamburguesa Jose Andrés Especial — ₡6.400",
-        "Hamburguesa con Churrasco — ₡6.200",
         "Hamburguesa Junior — ₡3.300"
       ])
     }),
@@ -244,13 +243,6 @@ const CATALOGO = deepFreeze([
             tag: "Para Gran Apetito",
             descripcion: "Triple carne 450g, triple queso cheddar, doble tocineta ahumada, cebolla caramelizada y papas fritas."
           },
-          {
-            id: "burg-churrasco",
-            nombre: "Hamburguesa con Churrasco",
-            precio: 6200,
-            tag: "Corte Premium",
-            descripcion: "Trozos de churrasco a la parrilla, queso fundido, cebolla asada, chimichurri artesanal en pan brioche con papas fritas."
-          }
         ]
       }
     ]
