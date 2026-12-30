@@ -166,7 +166,7 @@ const AyudaApps = ({ aviso }) => (
     ) : (
       <p>
         ¿No se abrió la app? Prueba aquí:{" "}
-        {[["uber", "Uber en la web"], ["indrive", "inDrive"], ["didi", "DiDi"]].map(([app, texto], n) => (
+        {[["indrive", "inDrive"], ["didi", "DiDi"]].map(([app, texto], n) => (
           <React.Fragment key={app}>
             {n > 0 && ", "}
             <a href={APPS_ENVIO[app].respaldo[SISTEMA]} target="_blank" rel="noopener noreferrer nofollow" className="font-bold text-amber-400 underline">
@@ -174,7 +174,7 @@ const AyudaApps = ({ aviso }) => (
             </a>
           </React.Fragment>
         ))}
-        . En la tienda, toca “Abrir” o “Instalar”. Uber en la web trae el restaurante ya puesto; puede pedirte iniciar sesión.
+        . En la tienda, toca “Abrir” o “Instalar”.
       </p>
     )}
   </div>
@@ -182,7 +182,8 @@ const AyudaApps = ({ aviso }) => (
 
 const GUIA_APPS = [
   ["Uber", [
-    "Revisa que esté en Envíos y en Recibir. Si no, búscalos en el inicio de la app.",
+    "Lo más corto es Uber Envíos en la web: el restaurante ya sale como punto de recogida.",
+    "Si prefieres la app, ve al inicio, entra a Envíos y elige Recibir.",
     "En el punto de recogida pega la dirección copiada.",
     "Escribe tu dirección como destino."
   ]],
@@ -193,7 +194,7 @@ const GUIA_APPS = [
   ]],
   ["DiDi", [
     "Toca Entrega, abajo a la derecha.",
-    "Elige Recibir.",
+    "Se abre con Enviar marcado: cámbialo a Recibir.",
     "En el punto de recogida borra tu ubicación actual y pega la dirección copiada.",
     "Escribe tu dirección como destino."
   ]]
@@ -1240,7 +1241,7 @@ export default function App() {
                   Envío por App Externa (Costa Rica)
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-black text-white">
-                  Solicita tu envío por Uber Flash, inDrive Entregas o DiDi Entrega
+                  Solicita tu envío por Uber Envíos, inDrive Entregas o DiDi Entrega
                 </h1>
                 <p className="text-sm text-stone-300 leading-relaxed">
                   Si prefieres enviar un mensajero de tu aplicación favorita a recoger tu pedido en{" "}
@@ -1267,7 +1268,7 @@ export default function App() {
                   <span className="text-amber-400 font-black text-lg">3.</span>
                   <h3 className="font-bold text-sm text-white">Pide tu envío</h3>
                   <p className="text-xs text-[#e0bfa8]">
-                    Abre Uber Flash, inDrive Entregas o DiDi Entrega y envíanos el enlace del viaje.
+                    Abre Uber Envíos, inDrive Entregas o DiDi Entrega y envíanos el enlace del viaje.
                   </p>
                 </div>
               </div>
@@ -1303,6 +1304,26 @@ export default function App() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                {SISTEMA !== "web" && (
+                  <a
+                    href={APPS_ENVIO.uber.web}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    className="p-4 rounded-2xl bg-black hover:bg-stone-900 border border-amber-400 flex items-center justify-between group transition-all"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-11 h-11 rounded-xl bg-white text-black font-black flex items-center justify-center text-sm shrink-0">
+                        Uber
+                      </div>
+                      <div>
+                        <h4 className="font-extrabold text-white text-sm">Uber Envíos en la web</h4>
+                        <p className="text-xs text-[#e0bfa8]">Con el restaurante ya puesto. Puede pedirte iniciar sesión</p>
+                      </div>
+                    </div>
+                    <ExternalLink className="w-4 h-4 text-[#e0bfa8] shrink-0" />
+                  </a>
+                )}
+
                 <a
                   {...enlaceApp("uber")}
                   onClick={() => SISTEMA !== "web" && copiarParaApp("Uber")}
@@ -1314,10 +1335,10 @@ export default function App() {
                     </div>
                     <div>
                       <h4 className="font-extrabold text-white text-sm group-hover:text-amber-400 transition-colors">
-                        Pedir Uber Flash
+                        {SISTEMA === "web" ? "Pedir Uber Envíos" : "Abrir la app de Uber"}
                       </h4>
                       <p className="text-xs text-[#e0bfa8]">
-                        {SISTEMA === "android" ? "Copia la dirección: pégala en la app" : "Abre con la dirección puesta"}
+                        {SISTEMA === "web" ? "Abre con la dirección puesta" : "Copia la dirección: entra a Envíos y pégala"}
                       </p>
                     </div>
                   </div>
@@ -1634,12 +1655,22 @@ export default function App() {
                           )}
                         </button>
                         <div className="grid grid-cols-2 gap-2">
+                          {SISTEMA !== "web" && (
+                            <a
+                              href={APPS_ENVIO.uber.web}
+                              target="_blank"
+                              rel="noopener noreferrer nofollow"
+                              className="py-2 px-2.5 rounded-lg bg-black border border-amber-400 text-white text-[11px] font-bold flex items-center justify-center gap-1"
+                            >
+                              Uber Envíos (web) <ExternalLink className="w-3 h-3" />
+                            </a>
+                          )}
                           <a
                             {...enlaceApp("uber")}
                   onClick={() => SISTEMA !== "web" && copiarParaApp("Uber")}
                             className="py-2 px-2.5 rounded-lg bg-black border border-[#7d3626] text-white text-[11px] font-bold flex items-center justify-center gap-1 hover:border-amber-400"
                           >
-                            Uber Flash <ExternalLink className="w-3 h-3" />
+                            {SISTEMA === "web" ? "Uber Envíos" : "App de Uber"} <ExternalLink className="w-3 h-3" />
                           </a>
                           <a
                             {...enlaceApp("indrive")}
@@ -1651,7 +1682,7 @@ export default function App() {
                           <a
                             {...enlaceApp("didi")}
                   onClick={() => copiarParaApp("DiDi")}
-                            className="col-span-2 py-2 px-2.5 rounded-lg bg-[#3d1a08] border border-orange-500/50 text-orange-300 text-[11px] font-bold flex items-center justify-center gap-1 hover:border-orange-400"
+                            className={`${SISTEMA === "web" ? "col-span-2 " : ""}py-2 px-2.5 rounded-lg bg-[#3d1a08] border border-orange-500/50 text-orange-300 text-[11px] font-bold flex items-center justify-center gap-1 hover:border-orange-400`}
                           >
                             DiDi Entrega <ExternalLink className="w-3 h-3" />
                           </a>

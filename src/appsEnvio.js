@@ -34,7 +34,7 @@ const INDRIVE_ENTREGAS = "indriver.onelink.me/5uWP/a6azt8e6";
 export const APPS_ENVIO = Object.freeze({
   uber: {
     web: UBER_WEB,
-    // Probado en Android: abre Envíos en "Recibir". No carga la dirección; se copia al tocar el botón.
+    // Probado en Android: abre la app en el inicio. Uber no ofrece enlace a Envíos; la dirección se copia al tocar el botón.
     android: intent("connect/receive", "uber", "com.ubercab"),
     ios: `https://m.uber.com/ul?${UBER_RECOGIDA}`,
     respaldo: { android: UBER_WEB, ios: UBER_WEB }

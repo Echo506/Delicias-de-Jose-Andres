@@ -153,7 +153,7 @@ export default function Portada({ indice, catalogo, onAdd, reciente, onCategoria
             <a className="btn" href={config.WAZE_URL} target="_blank" rel="noopener noreferrer nofollow">Waze</a>
             <button type="button" className="btn claro" onClick={onCopiar}>{copiada ? "Dirección copiada" : "Copiar dirección"}</button>
           </div>
-          <p className="chica"><button type="button" className="liga" onClick={onEnvio}>Cómo enviar un Uber Flash, inDrive o DiDi</button></p>
+          <p className="chica"><button type="button" className="liga" onClick={onEnvio}>Cómo pedir tu envío por Uber, inDrive o DiDi</button></p>
         </div>
       </section>
     </div>
