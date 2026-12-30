@@ -50,6 +50,8 @@ import {
   ShieldCheck,
   Bike
 } from 'lucide-react';
+import Portada from './Portada.jsx';
+import Categoria from './Categoria.jsx';
 
 // ============================================================================
 // 1. CONFIGURACIÓN CENTRALIZADA E INMUTABLE (EDITABLE EN SEGUNDOS)
@@ -79,7 +81,7 @@ const CONFIG = Object.freeze({
       id: "flyer-burgers",
       titulo: "Menú de Hamburguesas Artesanales",
       subtitulo: "100% Artesanales • Todas incluyen papas fritas",
-      imageUrl: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85",
+      imageUrl: "./fotos/d-burgers.webp",
       categoriaRelacionada: "hamburguesas",
       destacados: Object.freeze([
         "Hamburguesa Sencilla — ₡4.300",
@@ -93,7 +95,7 @@ const CONFIG = Object.freeze({
       id: "flyer-texmex",
       titulo: "Quesadillas, Burritos & Tacos Fritos",
       subtitulo: "El Sabor Mexicano de la GAM • Bien cargados",
-      imageUrl: "https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=1000&q=85",
+      imageUrl: "./fotos/d-texmex.webp",
       categoriaRelacionada: "texmex",
       destacados: Object.freeze([
         "Quesadillas Cargadas desde — ₡3.600",
@@ -107,7 +109,7 @@ const CONFIG = Object.freeze({
       id: "flyer-parrilla",
       titulo: "Parrilladas, Churrascos & Pinchos",
       subtitulo: "Especialistas en Parrilla y Carnes al Carbón",
-      imageUrl: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85",
+      imageUrl: "./fotos/d-parrilla.webp",
       categoriaRelacionada: "parrilla",
       destacados: Object.freeze([
         "Parrillada Personal — ₡10.200",
@@ -555,82 +557,82 @@ const MascotLogo = ({ size = "md" }) => {
 
             {/* Contorno exterior blanco estilo sticker */}
             <circle cx="100" cy="96" r="74" fill="#FFFFFF" />
-            <circle cx="100" cy="96" r="69" fill="#181818" />
+            <circle cx="100" cy="96" r="69" fill="#2e0f0a" />
             <circle cx="100" cy="96" r="65" fill="url(#bgRedGrad)" stroke="#F59E0B" strokeWidth="5" />
 
             {/* Gorro de Chef blanco con franja roja */}
             <path
               d="M55 62 C36 55, 40 26, 63 26 C69 10, 96 7, 100 18 C104 7, 131 10, 137 26 C160 26, 164 55, 145 62 L140 76 L60 76 Z"
               fill="#FFFFFF"
-              stroke="#181818"
+              stroke="#2e0f0a"
               strokeWidth="4"
               strokeLinejoin="round"
             />
             <path d="M63 32 Q68 44 66 56" fill="none" stroke="#E5E7EB" strokeWidth="2.5" strokeLinecap="round" />
             <path d="M100 22 L100 54" fill="none" stroke="#E5E7EB" strokeWidth="2.5" strokeLinecap="round" />
             <path d="M137 32 Q132 44 134 56" fill="none" stroke="#E5E7EB" strokeWidth="2.5" strokeLinecap="round" />
-            <rect x="61" y="64" width="78" height="9" rx="2" fill="#DC2626" stroke="#181818" strokeWidth="2.5" />
+            <rect x="61" y="64" width="78" height="9" rx="2" fill="#DC2626" stroke="#2e0f0a" strokeWidth="2.5" />
 
             {/* Orejas y Rostro del Bebé Chef */}
-            <circle cx="67" cy="98" r="7" fill="#FDBA8C" stroke="#181818" strokeWidth="2.5" />
-            <circle cx="133" cy="98" r="7" fill="#FDBA8C" stroke="#181818" strokeWidth="2.5" />
-            <ellipse cx="100" cy="98" rx="33" ry="30" fill="#FED7AA" stroke="#181818" strokeWidth="3" />
+            <circle cx="67" cy="98" r="7" fill="#FDBA8C" stroke="#2e0f0a" strokeWidth="2.5" />
+            <circle cx="133" cy="98" r="7" fill="#FDBA8C" stroke="#2e0f0a" strokeWidth="2.5" />
+            <ellipse cx="100" cy="98" rx="33" ry="30" fill="#FED7AA" stroke="#2e0f0a" strokeWidth="3" />
             <path d="M74 75 Q86 69 96 74 Q108 69 124 75" fill="none" stroke="#78350F" strokeWidth="4" strokeLinecap="round" />
 
             {/* Cejas y Ojos expresivos */}
             <path d="M81 86 Q87 82 93 86" fill="none" stroke="#451A03" strokeWidth="2.5" strokeLinecap="round" />
             <path d="M107 86 Q113 82 119 86" fill="none" stroke="#451A03" strokeWidth="2.5" strokeLinecap="round" />
-            <circle cx="87" cy="94" r="4.5" fill="#181818" />
-            <circle cx="113" cy="94" r="4.5" fill="#181818" />
+            <circle cx="87" cy="94" r="4.5" fill="#2e0f0a" />
+            <circle cx="113" cy="94" r="4.5" fill="#2e0f0a" />
             <circle cx="88.5" cy="92.5" r="1.5" fill="#FFFFFF" />
             <circle cx="114.5" cy="92.5" r="1.5" fill="#FFFFFF" />
 
             {/* Nariz y Sonrisa abierta */}
             <path d="M96 102 Q100 105 104 102" fill="none" stroke="#C2410C" strokeWidth="2" strokeLinecap="round" />
-            <path d="M86 109 Q100 124 114 109 Z" fill="#991B1B" stroke="#181818" strokeWidth="2.5" strokeLinejoin="round" />
+            <path d="M86 109 Q100 124 114 109 Z" fill="#991B1B" stroke="#2e0f0a" strokeWidth="2.5" strokeLinejoin="round" />
             <path d="M92 117 Q100 122 108 117 Z" fill="#F87171" />
             <rect x="96" y="109.5" width="8" height="3" rx="1" fill="#FFFFFF" />
 
             {/* Filipina blanca con botones y pañuelo rojo */}
-            <path d="M56 146 Q60 124 100 124 Q140 124 144 146 Z" fill="#FFFFFF" stroke="#181818" strokeWidth="3" />
+            <path d="M56 146 Q60 124 100 124 Q140 124 144 146 Z" fill="#FFFFFF" stroke="#2e0f0a" strokeWidth="3" />
             <circle cx="80" cy="136" r="2.5" fill="#DC2626" />
             <circle cx="120" cy="136" r="2.5" fill="#DC2626" />
-            <path d="M77 124 L100 137 L123 124 L112 142 L100 135 L88 142 Z" fill="#DC2626" stroke="#181818" strokeWidth="2.5" strokeLinejoin="round" />
-            <circle cx="100" cy="133" r="5" fill="#EF4444" stroke="#181818" strokeWidth="2" />
+            <path d="M77 124 L100 137 L123 124 L112 142 L100 135 L88 142 Z" fill="#DC2626" stroke="#2e0f0a" strokeWidth="2.5" strokeLinejoin="round" />
+            <circle cx="100" cy="133" r="5" fill="#EF4444" stroke="#2e0f0a" strokeWidth="2" />
 
             {/* Mano derecha con pulgar arriba */}
             <g transform="translate(36, 102)">
-              <rect x="11" y="0" width="8" height="15" rx="4" fill="#FED7AA" stroke="#181818" strokeWidth="2.5" />
-              <rect x="4" y="11" width="19" height="22" rx="7" fill="#FED7AA" stroke="#181818" strokeWidth="2.5" />
+              <rect x="11" y="0" width="8" height="15" rx="4" fill="#FED7AA" stroke="#2e0f0a" strokeWidth="2.5" />
+              <rect x="4" y="11" width="19" height="22" rx="7" fill="#FED7AA" stroke="#2e0f0a" strokeWidth="2.5" />
             </g>
 
             {/* Bandeja con Hamburguesa y Papas Fritas */}
             <g transform="translate(122, 86)">
-              <polygon points="34,14 54,14 50,38 38,38" fill="#DC2626" stroke="#181818" strokeWidth="2.2" />
-              <rect x="36" y="4" width="3.5" height="12" rx="1" fill="#FACC15" stroke="#181818" strokeWidth="1.2" />
-              <rect x="41" y="2" width="3.5" height="14" rx="1" fill="#FDE047" stroke="#181818" strokeWidth="1.2" />
-              <rect x="46" y="3" width="3.5" height="13" rx="1" fill="#FACC15" stroke="#181818" strokeWidth="1.2" />
-              <rect x="50" y="5" width="3.5" height="11" rx="1" fill="#EAB308" stroke="#181818" strokeWidth="1.2" />
+              <polygon points="34,14 54,14 50,38 38,38" fill="#DC2626" stroke="#2e0f0a" strokeWidth="2.2" />
+              <rect x="36" y="4" width="3.5" height="12" rx="1" fill="#FACC15" stroke="#2e0f0a" strokeWidth="1.2" />
+              <rect x="41" y="2" width="3.5" height="14" rx="1" fill="#FDE047" stroke="#2e0f0a" strokeWidth="1.2" />
+              <rect x="46" y="3" width="3.5" height="13" rx="1" fill="#FACC15" stroke="#2e0f0a" strokeWidth="1.2" />
+              <rect x="50" y="5" width="3.5" height="11" rx="1" fill="#EAB308" stroke="#2e0f0a" strokeWidth="1.2" />
 
-              <path d="M8 23 Q23 9 38 23 Z" fill="#F59E0B" stroke="#181818" strokeWidth="2.2" />
+              <path d="M8 23 Q23 9 38 23 Z" fill="#F59E0B" stroke="#2e0f0a" strokeWidth="2.2" />
               <path d="M7 25 Q15 28 23 25 Q31 28 39 25" fill="none" stroke="#16A34A" strokeWidth="3.5" strokeLinecap="round" />
-              <rect x="8" y="27" width="30" height="5" rx="2.5" fill="#78350F" stroke="#181818" strokeWidth="2" />
-              <rect x="9" y="32" width="28" height="4.5" rx="2" fill="#FBBF24" stroke="#181818" strokeWidth="2" />
+              <rect x="8" y="27" width="30" height="5" rx="2.5" fill="#78350F" stroke="#2e0f0a" strokeWidth="2" />
+              <rect x="9" y="32" width="28" height="4.5" rx="2" fill="#FBBF24" stroke="#2e0f0a" strokeWidth="2" />
 
-              <ellipse cx="30" cy="39" rx="31" ry="5.5" fill="#9CA3AF" stroke="#181818" strokeWidth="2.5" />
+              <ellipse cx="30" cy="39" rx="31" ry="5.5" fill="#9CA3AF" stroke="#2e0f0a" strokeWidth="2.5" />
             </g>
 
             {/* Listón / Escudo Inferior de Marca */}
             <path
               d="M16 144 Q100 134 184 144 L190 178 Q100 192 10 178 Z"
               fill="#FFFFFF"
-              stroke="#181818"
+              stroke="#2e0f0a"
               strokeWidth="3"
               strokeLinejoin="round"
             />
             <path
               d="M20 147 Q100 138 180 147 L185 175 Q100 188 15 175 Z"
-              fill="#B91C1C"
+              fill="#b90f1d"
               stroke="#F59E0B"
               strokeWidth="4"
               strokeLinejoin="round"
@@ -640,7 +642,7 @@ const MascotLogo = ({ size = "md" }) => {
               y="156"
               textAnchor="middle"
               fill="#FFFFFF"
-              stroke="#181818"
+              stroke="#2e0f0a"
               strokeWidth="2.5"
               paintOrder="stroke"
               fontSize="13.5"
@@ -655,7 +657,7 @@ const MascotLogo = ({ size = "md" }) => {
               y="174"
               textAnchor="middle"
               fill="url(#goldRibbon)"
-              stroke="#181818"
+              stroke="#2e0f0a"
               strokeWidth="3.5"
               paintOrder="stroke"
               fontSize="22"
@@ -742,7 +744,7 @@ export default function App() {
     if (!CATALOGO.some((c) => c.id === categoryId)) return;
     setSelectedCategoryId(categoryId);
     setActiveView("category");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   };
 
   const navigateToView = (view) => {
@@ -750,7 +752,7 @@ export default function App() {
     if (!allowedViews.includes(view)) return;
     setActiveView(view);
     setFlyerZoomed(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   };
 
   // Acciones seguras del Carrito
@@ -915,512 +917,61 @@ export default function App() {
   // RENDERIZADO DE LA INTERFAZ
   // ==========================================================================
   return (
-    <div className="min-h-screen bg-[#121212] text-stone-100 font-sans selection:bg-amber-500 selection:text-black pb-24 sm:pb-12">
+    <div className="min-h-screen bg-[#250b07] text-stone-100 font-sans selection:bg-amber-500 selection:text-black ">
       {/* ==================================================================== */}
       {/* HEADER FIJO SUPERIOR                                                 */}
       {/* ==================================================================== */}
-      <header className="sticky top-0 z-40 bg-[#121212]/95 backdrop-blur-md border-b border-stone-800 shadow-xl">
-        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-          {/* Mascota y Nombre Oficial (Clic vuelve al Home SPA) */}
-          <button
-            onClick={() => navigateToView("home")}
-            className="flex items-center gap-3 text-left group focus:outline-none"
-          >
-            <MascotLogo size="sm" />
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-extrabold text-base sm:text-lg tracking-tight text-amber-400 group-hover:text-amber-300 transition-colors">
-                  {CONFIG.NOMBRE_RESTAURANTE}
-                </span>
-              </div>
-              <p className="text-[11px] sm:text-xs text-stone-400 line-clamp-1">
-                {CONFIG.ESLOGAN}
-              </p>
-            </div>
+      <header className="cab">
+        <button type="button" className="marca" onClick={() => navigateToView("home")} aria-label="Ir al inicio">
+          <img src={CONFIG.LOGO_URL} alt={CONFIG.NOMBRE_RESTAURANTE} width="480" height="533" draggable={false} />
+        </button>
+        <nav aria-label="Principal">
+          <button type="button" onClick={() => navigateToCategory("hamburguesas")}>Menú</button>
+          <button type="button" className="solo-ancho" onClick={() => navigateToView("flyers")}>Destacados</button>
+          <button type="button" onClick={() => navigateToView("delivery")}>Envíos</button>
+          <button type="button" className="ped" onClick={() => setIsCartOpen(true)}>
+            Mi pedido{totalItems > 0 && <b>{totalItems}</b>}
           </button>
-
-          {/* Acciones rápidas del Header */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            <button
-              onClick={() => {
-                if (activeView !== "home") {
-                  navigateToView("home");
-                  setTimeout(() => {
-                    document
-                      .getElementById("ubicacion-section")
-                      ?.scrollIntoView({ behavior: "smooth" });
-                  }, 120);
-                } else {
-                  document
-                    .getElementById("ubicacion-section")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                }
-              }}
-              title="Ver ubicación y horarios"
-              className="p-2.5 rounded-xl bg-[#1E1E1E] hover:bg-stone-800 border border-stone-700/80 text-amber-400 transition-all flex items-center gap-1.5 text-xs font-semibold"
-            >
-              <MapPin className="w-4 h-4" />
-              <span className="hidden md:inline">Ubicación</span>
-            </button>
-
-            <button
-              onClick={() => navigateToView("delivery")}
-              title="Pedir Uber Flash o inDrive Fletes"
-              className="p-2.5 rounded-xl bg-[#1E1E1E] hover:bg-stone-800 border border-stone-700/80 text-stone-200 hover:text-amber-400 transition-all flex items-center gap-1.5 text-xs font-semibold"
-            >
-              <Truck className="w-4 h-4 text-red-500" />
-              <span className="hidden md:inline">Fletes / Envío</span>
-            </button>
-
-            <button
-              onClick={() => setIsCartOpen(true)}
-              className="relative flex items-center gap-2 bg-gradient-to-r from-[#B91C1C] to-red-700 hover:from-red-600 hover:to-red-700 text-white font-bold px-3.5 py-2.5 rounded-xl shadow-lg shadow-red-950/50 border border-red-500/30 transition-all active:scale-95"
-            >
-              <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 text-amber-300" />
-              <span className="hidden sm:inline text-sm">Mi Pedido</span>
-              {totalItems > 0 && (
-                <span className="bg-amber-400 text-black text-xs font-black px-2 py-0.5 rounded-full">
-                  {totalItems}
-                </span>
-              )}
-            </button>
-          </div>
-        </div>
+        </nav>
       </header>
 
       {/* ==================================================================== */}
       {/* CONTENIDO PRINCIPAL DINÁMICO (VISTAS SPA)                            */}
       {/* ==================================================================== */}
-      <main className="max-w-6xl mx-auto px-4 pt-5">
+      <main className={activeView === "home" || activeView === "category" ? "" : "max-w-6xl mx-auto px-4 pt-44"}>
         {/* ------------------------------------------------------------------ */}
         {/* VISTA 1: HOME / HUB PRINCIPAL                                      */}
         {/* ------------------------------------------------------------------ */}
         {activeView === "home" && (
-          <div className="space-y-8 animate-fadeIn">
-            {/* HERO BANNER PROTAGONIZADO POR LA MASCOTA OFICIAL */}
-            <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1E1E1E] via-[#191313] to-[#260D0D] border border-stone-800 p-6 sm:p-10 shadow-2xl">
-              <div className="absolute -top-24 -right-24 w-72 h-72 bg-red-700/20 rounded-full blur-3xl pointer-events-none" />
-              <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-amber-500/15 rounded-full blur-3xl pointer-events-none" />
-
-              <div className="relative z-10 flex flex-col md:flex-row items-center gap-6 md:gap-10">
-                <MascotLogo size="lg" />
-
-                <div className="flex-1 text-center md:text-left space-y-3">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-bold uppercase tracking-wider">
-                    <Flame className="w-3.5 h-3.5" />
-                    Directo a la Parrilla • Servicio Express GAM
-                  </div>
-
-                  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
-                    {CONFIG.NOMBRE_RESTAURANTE}
-                  </h1>
-
-                  <p className="text-stone-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-                    Hamburguesas artesanales con papas, quesadillas cargadas, tacos fritos prensados y parrilladas al carbón. Arma tu orden en la página y llega directo a cocina, o escríbele a nuestra Atención al Cliente por WhatsApp.
-                  </p>
-
-                  {/* Botones principales del Hero */}
-                  <div className="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
-                    <button
-                      onClick={() => navigateToCategory("hamburguesas")}
-                      className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#B91C1C] to-red-600 hover:from-red-600 hover:to-red-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-red-900/40 flex items-center gap-2 transition-all active:scale-95"
-                    >
-                      <Utensils className="w-4 h-4 text-amber-300" />
-                      Pedir Ahora
-                    </button>
-
-                    <button
-                      onClick={() => navigateToView("flyers")}
-                      className="px-5 py-3.5 rounded-xl bg-[#252525] hover:bg-stone-800 text-amber-400 border border-amber-500/40 font-bold text-sm sm:text-base flex items-center gap-2 transition-all active:scale-95"
-                    >
-                      <ImageIcon className="w-4 h-4" />
-                      Ver Menú Visual (Flyers)
-                    </button>
-
-                    <a
-                      href={ATENCION_CLIENTE_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-950/40 flex items-center gap-2 transition-all active:scale-95"
-                    >
-                      <MessageSquarePlus className="w-4 h-4" />
-                      Pedir por WhatsApp
-                    </a>
-                  </div>
-
-                </div>
-              </div>
-            </section>
-
-            {/* NAVEGACIÓN POR CATEGORÍAS */}
-            <section className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
-                    <Sparkles className="w-5 h-5 text-amber-400" />
-                    Explora Nuestro Menú
-                  </h2>
-                  <p className="text-xs sm:text-sm text-stone-400">
-                    Selecciona una categoría para ver los platillos y agregar a tu carrito
-                  </p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {CATALOGO.map((categoria) => {
-                  const countItems = categoria.subsecciones.reduce(
-                    (acc, sub) => acc + sub.items.length,
-                    0
-                  );
-                  return (
-                    <button
-                      key={categoria.id}
-                      onClick={() => navigateToCategory(categoria.id)}
-                      className="group relative overflow-hidden rounded-2xl bg-[#1E1E1E] hover:bg-[#252525] border border-stone-800 hover:border-amber-500/50 p-5 sm:p-6 text-left transition-all duration-300 shadow-lg hover:shadow-amber-950/20 flex flex-col justify-between min-h-[155px]"
-                    >
-                      <div
-                        className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl ${categoria.accentColor} opacity-15 group-hover:opacity-25 rounded-bl-full transition-opacity`}
-                      />
-
-                      <div className="space-y-2 relative z-10">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="inline-block px-2.5 py-1 rounded-lg bg-red-950/80 border border-red-700/40 text-amber-400 text-xs font-bold">
-                            {categoria.badge}
-                          </span>
-                          <span className="text-xs font-semibold text-stone-400">
-                            {countItems} opciones
-                          </span>
-                        </div>
-
-                        <h3 className="text-lg sm:text-xl font-extrabold text-white group-hover:text-amber-400 transition-colors">
-                          {categoria.nombre}
-                        </h3>
-
-                        <p className="text-xs sm:text-sm text-stone-400 line-clamp-2">
-                          {categoria.descripcion}
-                        </p>
-                      </div>
-
-                      <div className="pt-4 flex items-center justify-between text-xs font-bold text-amber-400 relative z-10">
-                        <span>Abrir menú de categoría</span>
-                        <span className="px-3 py-1 rounded-lg bg-stone-900 group-hover:bg-amber-500 group-hover:text-black transition-colors">
-                          Ver platos →
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
-
-            {/* ACCESO DIRECTO A MÓDULO DE FLETES & WHATSAPP */}
-            <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="rounded-2xl bg-gradient-to-r from-[#1E1E1E] to-[#231C18] border border-stone-800 p-5 flex flex-col justify-between gap-4">
-                <div className="space-y-1.5">
-                  <div className="inline-flex items-center gap-1.5 text-amber-400 text-xs font-bold uppercase">
-                    <Truck className="w-4 h-4" />
-                    Envíos rápidos en toda la GAM
-                  </div>
-                  <h3 className="text-lg font-extrabold text-white">
-                    ¿Envías por Uber Flash o inDrive Fletes?
-                  </h3>
-                  <p className="text-xs sm:text-sm text-stone-400">
-                    Copia nuestra dirección con un clic y solicita tu mensajero directo desde la app de tu preferencia.
-                  </p>
-                </div>
-                <button
-                  onClick={() => navigateToView("delivery")}
-                  className="w-full sm:w-auto self-start px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-white border border-stone-600 text-xs sm:text-sm font-bold flex items-center gap-2 transition-all"
-                >
-                  <Navigation className="w-4 h-4 text-amber-400" />
-                  Gestionar Envío / Flete
-                </button>
-              </div>
-
-              <div className="rounded-2xl bg-gradient-to-r from-[#1E1E1E] to-[#17241B] border border-stone-800 p-5 flex flex-col justify-between gap-4">
-                <div className="space-y-1.5">
-                  <div className="inline-flex items-center gap-1.5 text-emerald-400 text-xs font-bold uppercase">
-                    <MessageSquarePlus className="w-4 h-4" />
-                    Pedidos por WhatsApp
-                  </div>
-                  <h3 className="text-lg font-extrabold text-white">
-                    Dos formas de hacer tu pedido
-                  </h3>
-                  <ul className="text-xs sm:text-sm text-stone-400 space-y-1">
-                    <li>
-                      <strong className="text-white">Por chat:</strong> Atención al Cliente te toma la orden al{" "}
-                      <strong className="text-emerald-400">{CONFIG.TELEFONO_VISUAL}</strong>.
-                    </li>
-                    <li>
-                      <strong className="text-white">Desde la página:</strong> arma tu carrito y tu pedido llega directo a cocina.
-                    </li>
-                  </ul>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <a
-                    href={ATENCION_CLIENTE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition-all"
-                  >
-                    <MessageSquarePlus className="w-4 h-4" />
-                    Chatear con Atención al Cliente
-                  </a>
-                  <button
-                    onClick={() => setIsCartOpen(true)}
-                    className="px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-white border border-stone-600 text-xs sm:text-sm font-bold flex items-center gap-2 transition-all"
-                  >
-                    <ShoppingBag className="w-4 h-4 text-amber-400" />
-                    Abrir Mi Carrito ({totalItems})
-                  </button>
-                </div>
-                <p className="text-[11px] text-stone-500 flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5" />
-                  Para llamadas y otras consultas:{" "}
-                  <a href={`tel:${CONFIG.TELEFONO_SECUNDARIO_TEL}`} className="text-stone-300 underline">
-                    {CONFIG.TELEFONO_SECUNDARIO}
-                  </a>
-                </p>
-              </div>
-            </section>
-
-            {/* SECCIÓN DE UBICACIÓN FÍSICA */}
-            <section
-              id="ubicacion-section"
-              className="rounded-3xl bg-[#1E1E1E] border border-stone-800 p-6 sm:p-8 shadow-xl"
-            >
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                <div className="space-y-3 max-w-2xl">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950 border border-red-800/50 text-amber-400 text-xs font-bold">
-                    <MapPin className="w-3.5 h-3.5" />
-                    Ubicación Física & Retiro en Local
-                  </div>
-
-                  <h2 className="text-2xl font-black text-white">
-                    Visítanos o envía por tu orden
-                  </h2>
-
-                  <div className="space-y-2 text-sm text-stone-300">
-                    <p className="flex items-start gap-2.5">
-                      <Store className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
-                      <span>
-                        <strong className="text-white">Dirección:</strong>{" "}
-                        {CONFIG.DIRECCION_RESTAURANTE}
-                      </span>
-                    </p>
-                    <p className="flex items-center gap-2.5">
-                      <Clock className="w-5 h-5 text-amber-400 flex-shrink-0" />
-                      <span>
-                        <strong className="text-white">Horario:</strong>{" "}
-                        {CONFIG.HORARIO}
-                      </span>
-                    </p>
-                  </div>
-                </div>
-
-                {/* Botones de Acción de Ubicación */}
-                <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 min-w-[230px]">
-                  <button
-                    onClick={handleCopyRestaurantAddress}
-                    className="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all active:scale-95"
-                  >
-                    {copiedAddress ? (
-                      <>
-                        <Check className="w-4 h-4" />
-                        ¡Dirección Copiada!
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-4 h-4" />
-                        Copiar Dirección
-                      </>
-                    )}
-                  </button>
-
-                  <div className="grid grid-cols-2 gap-2">
-                    <a
-                      href={isSafeExternalUrl(CONFIG.GOOGLE_MAPS_URL) ? CONFIG.GOOGLE_MAPS_URL : "#"}
-                      target="_blank"
-                      rel="noopener noreferrer nofollow"
-                      className="px-3 py-2.5 rounded-xl bg-[#282828] hover:bg-stone-700 border border-stone-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5 text-red-400" />
-                      Google Maps
-                    </a>
-                    <a
-                      href={isSafeExternalUrl(CONFIG.WAZE_URL) ? CONFIG.WAZE_URL : "#"}
-                      target="_blank"
-                      rel="noopener noreferrer nofollow"
-                      className="px-3 py-2.5 rounded-xl bg-[#282828] hover:bg-stone-700 border border-stone-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
-                    >
-                      <Navigation className="w-3.5 h-3.5 text-sky-400" />
-                      Waze
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </section>
-          </div>
+          <Portada
+            indice={PRODUCT_INDEX}
+            catalogo={CATALOGO}
+            config={CONFIG}
+            wa={ATENCION_CLIENTE_URL}
+            onAdd={addToCart}
+            reciente={recentlyAddedId}
+            onCategoria={navigateToCategory}
+            onEnvio={() => navigateToView("delivery")}
+            onCarrito={() => setIsCartOpen(true)}
+            onCopiar={handleCopyRestaurantAddress}
+            copiada={copiedAddress}
+          />
         )}
 
         {/* ------------------------------------------------------------------ */}
         {/* VISTA 2: DETALLE DE CATEGORÍA SELECCIONADA                         */}
         {/* ------------------------------------------------------------------ */}
         {activeView === "category" && (
-          <div className="space-y-6 animate-fadeIn">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#1E1E1E] p-3.5 rounded-2xl border border-stone-800">
-              <button
-                onClick={() => navigateToView("home")}
-                className="inline-flex items-center gap-2 text-sm font-bold text-amber-400 hover:text-amber-300 transition-colors self-start"
-              >
-                <ChevronLeft className="w-5 h-5" />
-                Volver al inicio
-              </button>
-
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
-                {CATALOGO.map((cat) => {
-                  const isActive = cat.id === selectedCategoryId;
-                  return (
-                    <button
-                      key={cat.id}
-                      onClick={() => setSelectedCategoryId(cat.id)}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all ${
-                        isActive
-                          ? "bg-[#B91C1C] text-white shadow-md border border-red-400/30"
-                          : "bg-[#121212] text-stone-400 hover:text-white border border-stone-800"
-                      }`}
-                    >
-                      {cat.nombreCorto}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="rounded-2xl bg-gradient-to-r from-[#241414] to-[#1E1E1E] border border-stone-800 p-5 sm:p-6">
-              <span className="inline-block px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-400 text-xs font-bold mb-2">
-                {currentCategory.badge}
-              </span>
-              <h1 className="text-2xl sm:text-3xl font-black text-white">
-                {currentCategory.nombre}
-              </h1>
-              <p className="text-xs sm:text-sm text-stone-400 mt-1">
-                {currentCategory.descripcion}
-              </p>
-            </div>
-
-            <div className="space-y-8">
-              {currentCategory.subsecciones.map((sub, idx) => (
-                <div key={idx} className="space-y-4">
-                  <div className="border-l-4 border-amber-500 pl-3">
-                    <h2 className="text-lg sm:text-xl font-extrabold text-white">
-                      {sub.titulo}
-                    </h2>
-                    {sub.subtitulo && (
-                      <p className="text-xs text-stone-400">{sub.subtitulo}</p>
-                    )}
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {sub.items.map((producto) => {
-                      const inCart = hydratedCart.find((item) => item.id === producto.id);
-                      const isJustAdded = recentlyAddedId === producto.id;
-
-                      return (
-                        <div
-                          key={producto.id}
-                          className={`rounded-2xl bg-[#1E1E1E] hover:bg-[#232323] border border-stone-800 hover:border-stone-700 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all shadow-md${producto.imagen ? ' md:col-span-2' : ''}`}
-                        >
-                          <div className="space-y-2">
-                            {producto.imagen && (
-                              <img
-                                src={producto.imagen}
-                                alt={producto.nombre}
-                                loading="lazy"
-                                className="w-full aspect-[3/2] md:aspect-[5/2] object-cover rounded-xl border border-stone-800"
-                              />
-                            )}
-                            <div className="flex items-start justify-between gap-3">
-                              <h3 className="font-extrabold text-base sm:text-lg text-white leading-snug">
-                                {producto.nombre}
-                              </h3>
-                              <span className="flex-shrink-0 px-3 py-1 rounded-lg bg-amber-500 text-black font-black text-sm sm:text-base shadow">
-                                {formatColones(producto.precio)}
-                              </span>
-                            </div>
-
-                            {producto.tag && (
-                              <span className="inline-block px-2 py-0.5 rounded bg-red-950/90 border border-red-800/50 text-amber-300 text-[11px] font-bold">
-                                ★ {producto.tag}
-                              </span>
-                            )}
-
-                            <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
-                              {producto.descripcion}
-                            </p>
-                          </div>
-
-                          <div className="pt-2 border-t border-stone-800/80 flex items-center justify-between">
-                            {inCart ? (
-                              <div className="flex items-center gap-2">
-                                <span className="text-xs text-amber-400 font-bold">
-                                  En tu pedido:
-                                </span>
-                                <div className="flex items-center bg-[#121212] rounded-xl border border-stone-700 p-1">
-                                  <button
-                                    onClick={() => updateQuantity(producto.id, -1)}
-                                    className="p-1.5 rounded-lg hover:bg-stone-800 text-stone-300"
-                                    aria-label="Restar"
-                                  >
-                                    <Minus className="w-3.5 h-3.5" />
-                                  </button>
-                                  <span className="px-3 text-sm font-black text-white">
-                                    {inCart.cantidad}
-                                  </span>
-                                  <button
-                                    onClick={() => updateQuantity(producto.id, 1)}
-                                    className="p-1.5 rounded-lg hover:bg-stone-800 text-amber-400"
-                                    aria-label="Sumar"
-                                  >
-                                    <Plus className="w-3.5 h-3.5" />
-                                  </button>
-                                </div>
-                              </div>
-                            ) : (
-                              <span className="text-[11px] text-stone-500">
-                                IVA incluido
-                              </span>
-                            )}
-
-                            <button
-                              onClick={() => addToCart(producto)}
-                              className={`px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition-all active:scale-95 ${
-                                isJustAdded
-                                  ? "bg-emerald-600 text-white"
-                                  : "bg-[#B91C1C] hover:bg-red-600 text-white shadow-md shadow-red-950/40"
-                              }`}
-                            >
-                              {isJustAdded ? (
-                                <>
-                                  <Check className="w-4 h-4" />
-                                  ¡Agregado!
-                                </>
-                              ) : (
-                                <>
-                                  <Plus className="w-4 h-4 text-amber-300" />
-                                  Agregar
-                                </>
-                              )}
-                            </button>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <Categoria
+            cat={currentCategory}
+            catalogo={CATALOGO}
+            onCategoria={navigateToCategory}
+            onInicio={() => navigateToView("home")}
+            carro={hydratedCart}
+            onAdd={addToCart}
+            onCant={updateQuantity}
+            reciente={recentlyAddedId}
+          />
         )}
 
         {/* ------------------------------------------------------------------ */}
@@ -1428,7 +979,7 @@ export default function App() {
         {/* ------------------------------------------------------------------ */}
         {activeView === "flyers" && (
           <div className="space-y-6 animate-fadeIn">
-            <div className="flex items-center justify-between bg-[#1E1E1E] p-3.5 rounded-2xl border border-stone-800">
+            <div className="flex items-center justify-between bg-[#3a130d] p-3.5 rounded-2xl border border-[#6b2a1d]">
               <button
                 onClick={() => navigateToView("home")}
                 className="inline-flex items-center gap-2 text-sm font-bold text-amber-400 hover:text-amber-300"
@@ -1436,8 +987,8 @@ export default function App() {
                 <ChevronLeft className="w-5 h-5" />
                 Volver al inicio
               </button>
-              <span className="text-xs font-bold text-stone-400">
-                Catálogo Gráfico Promocional
+              <span className="text-xs font-bold text-[#e0bfa8]">
+                Destacados del menú
               </span>
             </div>
 
@@ -1451,8 +1002,8 @@ export default function App() {
                   }}
                   className={`p-4 rounded-2xl border text-left transition-all ${
                     selectedFlyerIndex === idx
-                      ? "bg-[#261616] border-amber-500 shadow-lg"
-                      : "bg-[#1E1E1E] border-stone-800 hover:border-stone-700"
+                      ? "bg-[#5a1510] border-amber-500 shadow-lg"
+                      : "bg-[#3a130d] border-[#6b2a1d] hover:border-[#7d3626]"
                   }`}
                 >
                   <p className="text-xs font-bold text-amber-400">
@@ -1468,13 +1019,13 @@ export default function App() {
             {(() => {
               const activeFlyer = CONFIG.FLYERS[selectedFlyerIndex] || CONFIG.FLYERS[0];
               return (
-                <div className="rounded-3xl bg-[#1E1E1E] border border-stone-800 overflow-hidden shadow-2xl">
-                  <div className="p-4 sm:p-6 border-b border-stone-800 flex flex-wrap items-center justify-between gap-3">
+                <div className="rounded-3xl bg-[#3a130d] border border-[#6b2a1d] overflow-hidden shadow-2xl">
+                  <div className="p-4 sm:p-6 border-b border-[#6b2a1d] flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <h2 className="text-xl font-black text-white">
                         {activeFlyer.titulo}
                       </h2>
-                      <p className="text-xs text-stone-400">
+                      <p className="text-xs text-[#e0bfa8]">
                         {activeFlyer.subtitulo}
                       </p>
                     </div>
@@ -1482,7 +1033,7 @@ export default function App() {
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => setFlyerZoomed(!flyerZoomed)}
-                        className="px-3.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-400 text-xs font-bold flex items-center gap-1.5"
+                        className="px-3.5 py-2 rounded-xl bg-[#5a1f15] hover:bg-stone-700 text-amber-400 text-xs font-bold flex items-center gap-1.5"
                       >
                         {flyerZoomed ? (
                           <>
@@ -1501,7 +1052,7 @@ export default function App() {
                         onClick={() =>
                           navigateToCategory(activeFlyer.categoriaRelacionada)
                         }
-                        className="px-4 py-2 rounded-xl bg-[#B91C1C] hover:bg-red-600 text-white text-xs font-extrabold"
+                        className="px-4 py-2 rounded-xl bg-[#b90f1d] hover:bg-red-600 text-white text-xs font-extrabold"
                       >
                         Pedir de este menú →
                       </button>
@@ -1511,7 +1062,7 @@ export default function App() {
                   <div className="grid grid-cols-1 lg:grid-cols-12">
                     <div
                       onClick={() => setFlyerZoomed(!flyerZoomed)}
-                      className="lg:col-span-7 bg-[#121212] flex items-center justify-center overflow-auto cursor-zoom-in p-4"
+                      className="lg:col-span-7 bg-[#250b07] flex items-center justify-center overflow-auto cursor-zoom-in p-4"
                     >
                       <img
                         src={activeFlyer.imageUrl}
@@ -1524,17 +1075,17 @@ export default function App() {
                       />
                     </div>
 
-                    <div className="lg:col-span-5 p-6 bg-[#181818] border-t lg:border-t-0 lg:border-l border-stone-800 flex flex-col justify-between space-y-6">
+                    <div className="lg:col-span-5 p-6 bg-[#2e0f0a] border-t lg:border-t-0 lg:border-l border-[#6b2a1d] flex flex-col justify-between space-y-6">
                       <div className="space-y-4">
                         <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase">
                           <ChefHat className="w-4 h-4" />
-                          Destacados de este Flyer
+                          Destacados
                         </div>
                         <ul className="space-y-2.5">
                           {activeFlyer.destacados.map((linea, i) => (
                             <li
                               key={i}
-                              className="p-3 rounded-xl bg-[#1E1E1E] border border-stone-800 text-sm font-semibold text-stone-200 flex items-center justify-between"
+                              className="p-3 rounded-xl bg-[#3a130d] border border-[#6b2a1d] text-sm font-semibold text-stone-200 flex items-center justify-between"
                             >
                               <span>{linea.split("—")[0]}</span>
                               <span className="text-amber-400 font-black">
@@ -1566,7 +1117,7 @@ export default function App() {
         {/* ------------------------------------------------------------------ */}
         {activeView === "delivery" && (
           <div className="space-y-6 animate-fadeIn max-w-3xl mx-auto">
-            <div className="flex items-center justify-between bg-[#1E1E1E] p-3.5 rounded-2xl border border-stone-800">
+            <div className="flex items-center justify-between bg-[#3a130d] p-3.5 rounded-2xl border border-[#6b2a1d]">
               <button
                 onClick={() => navigateToView("home")}
                 className="inline-flex items-center gap-2 text-sm font-bold text-amber-400 hover:text-amber-300"
@@ -1574,12 +1125,12 @@ export default function App() {
                 <ChevronLeft className="w-5 h-5" />
                 Volver al inicio
               </button>
-              <span className="text-xs font-bold text-stone-400">
+              <span className="text-xs font-bold text-[#e0bfa8]">
                 Logística & Fletes GAM
               </span>
             </div>
 
-            <div className="rounded-3xl bg-[#1E1E1E] border border-stone-800 p-6 sm:p-8 space-y-6 shadow-2xl">
+            <div className="rounded-3xl bg-[#3a130d] border border-[#6b2a1d] p-6 sm:p-8 space-y-6 shadow-2xl">
               <div className="space-y-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 text-xs font-bold">
                   <Truck className="w-4 h-4" />
@@ -1595,32 +1146,32 @@ export default function App() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="p-4 rounded-2xl bg-[#121212] border border-stone-800 space-y-1">
+                <div className="p-4 rounded-2xl bg-[#250b07] border border-[#6b2a1d] space-y-1">
                   <span className="text-amber-400 font-black text-lg">1.</span>
                   <h3 className="font-bold text-sm text-white">Envía tu pedido</h3>
-                  <p className="text-xs text-stone-400">
+                  <p className="text-xs text-[#e0bfa8]">
                     Confirma tu orden por WhatsApp, paga por SINPE Móvil al {CONFIG.SINPE_NUMERO} y adjunta el comprobante para iniciar tu orden.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#121212] border border-stone-800 space-y-1">
+                <div className="p-4 rounded-2xl bg-[#250b07] border border-[#6b2a1d] space-y-1">
                   <span className="text-amber-400 font-black text-lg">2.</span>
                   <h3 className="font-bold text-sm text-white">Copia nuestra dirección</h3>
-                  <p className="text-xs text-stone-400">
+                  <p className="text-xs text-[#e0bfa8]">
                     Usa el botón inferior para copiar el punto exacto de recogida.
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#121212] border border-stone-800 space-y-1">
+                <div className="p-4 rounded-2xl bg-[#250b07] border border-[#6b2a1d] space-y-1">
                   <span className="text-amber-400 font-black text-lg">3.</span>
                   <h3 className="font-bold text-sm text-white">Pide tu flete</h3>
-                  <p className="text-xs text-stone-400">
+                  <p className="text-xs text-[#e0bfa8]">
                     Abre Uber Flash o inDrive Fletes y envíanos el enlace del viaje.
                   </p>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#121212] border border-amber-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="p-4 rounded-2xl bg-[#250b07] border border-amber-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-0.5">
-                  <p className="text-[11px] uppercase tracking-wider font-bold text-stone-400">
+                  <p className="text-[11px] uppercase tracking-wider font-bold text-[#e0bfa8]">
                     Punto de recogida (Restaurante):
                   </p>
                   <p className="text-sm font-bold text-white">
@@ -1650,7 +1201,7 @@ export default function App() {
                   href="https://m.uber.com/"
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="p-4 rounded-2xl bg-black hover:bg-stone-900 border border-stone-700 flex items-center justify-between group transition-all"
+                  className="p-4 rounded-2xl bg-black hover:bg-stone-900 border border-[#7d3626] flex items-center justify-between group transition-all"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-11 h-11 rounded-xl bg-white text-black font-black flex items-center justify-center text-sm">
@@ -1660,12 +1211,12 @@ export default function App() {
                       <h4 className="font-extrabold text-white text-sm group-hover:text-amber-400 transition-colors">
                         Pedir Uber Flash / Fletes
                       </h4>
-                      <p className="text-xs text-stone-400">
+                      <p className="text-xs text-[#e0bfa8]">
                         Abrir plataforma Uber
                       </p>
                     </div>
                   </div>
-                  <ExternalLink className="w-4 h-4 text-stone-400 group-hover:text-white" />
+                  <ExternalLink className="w-4 h-4 text-[#e0bfa8] group-hover:text-white" />
                 </a>
 
                 <a
@@ -1698,11 +1249,11 @@ export default function App() {
       {/* ==================================================================== */}
       {/* PIE DE PÁGINA OFICIAL                                                */}
       {/* ==================================================================== */}
-      <footer className="max-w-6xl mx-auto px-4 mt-12 pt-6 border-t border-stone-800/80 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+      <footer className="max-w-6xl mx-auto px-4 pt-6 pb-24 border-t border-[#6b2a1d]/80 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#c9a08c]">
         <div>
           <strong className="text-stone-300">{CONFIG.NOMBRE_RESTAURANTE}</strong> • Costa Rica. Todos los derechos reservados.
         </div>
-        <div className="inline-flex items-center gap-1.5 text-stone-400">
+        <div className="inline-flex items-center gap-1.5 text-[#e0bfa8]">
           <ShieldCheck className="w-4 h-4 text-emerald-500" />
           <span>Pedido seguro vía WhatsApp directo • Precios en Colones (₡)</span>
         </div>
@@ -1715,7 +1266,7 @@ export default function App() {
         <div className="fixed bottom-4 inset-x-4 z-30 sm:max-w-md sm:mx-auto">
           <button
             onClick={() => setIsCartOpen(true)}
-            className="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#B91C1C] to-red-700 hover:from-red-600 hover:to-red-700 text-white shadow-2xl shadow-black border border-amber-400/50 flex items-center justify-between transition-all active:scale-98"
+            className="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#b90f1d] to-red-700 hover:from-red-600 hover:to-red-700 text-white shadow-2xl shadow-black border border-amber-400/50 flex items-center justify-between transition-all active:scale-98"
           >
             <div className="flex items-center gap-2.5">
               <span className="bg-amber-400 text-black font-black text-xs px-2.5 py-1 rounded-lg">
@@ -1737,9 +1288,9 @@ export default function App() {
         <div className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-sm animate-fadeIn">
           <div className="flex-1" onClick={() => setIsCartOpen(false)} />
 
-          <aside className="w-full max-w-md bg-[#181818] border-l border-stone-800 h-full flex flex-col shadow-2xl">
+          <aside className="w-full max-w-md bg-[#2e0f0a] border-l border-[#6b2a1d] h-full flex flex-col shadow-2xl">
             {/* Cabecera del Drawer con la mascota oficial */}
-            <div className="p-4 bg-[#121212] border-b border-stone-800 flex items-center justify-between">
+            <div className="p-4 bg-[#250b07] border-b border-[#6b2a1d] flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <MascotLogo size="sm" />
                 <div>
@@ -1753,7 +1304,7 @@ export default function App() {
               </div>
               <button
                 onClick={() => setIsCartOpen(false)}
-                className="p-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300"
+                className="p-2 rounded-xl bg-[#5a1f15] hover:bg-stone-700 text-stone-300"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1763,14 +1314,14 @@ export default function App() {
             <div className="flex-1 overflow-y-auto p-4 space-y-6">
               {hydratedCart.length === 0 ? (
                 <div className="text-center py-16 space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-stone-800/80 mx-auto flex items-center justify-center text-stone-500">
+                  <div className="w-16 h-16 rounded-full bg-[#5a1f15]/80 mx-auto flex items-center justify-center text-[#c9a08c]">
                     <ShoppingBag className="w-8 h-8" />
                   </div>
                   <div className="space-y-1">
                     <h3 className="font-bold text-white text-base">
                       Tu carrito está vacío
                     </h3>
-                    <p className="text-xs text-stone-400 max-w-xs mx-auto">
+                    <p className="text-xs text-[#e0bfa8] max-w-xs mx-auto">
                       Explora nuestras hamburguesas, quesadillas, burritos o parrilladas y agrégalos aquí.
                     </p>
                   </div>
@@ -1779,7 +1330,7 @@ export default function App() {
                       setIsCartOpen(false);
                       navigateToCategory("hamburguesas");
                     }}
-                    className="px-5 py-2.5 rounded-xl bg-[#B91C1C] text-white font-bold text-xs"
+                    className="px-5 py-2.5 rounded-xl bg-[#b90f1d] text-white font-bold text-xs"
                   >
                     Ver Menú Ahora
                   </button>
@@ -1790,7 +1341,7 @@ export default function App() {
                     {hydratedCart.map((item) => (
                       <div
                         key={item.id}
-                        className="p-3.5 rounded-2xl bg-[#1E1E1E] border border-stone-800 space-y-2.5"
+                        className="p-3.5 rounded-2xl bg-[#3a130d] border border-[#6b2a1d] space-y-2.5"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div>
@@ -1799,7 +1350,7 @@ export default function App() {
                             </h4>
                             <p className="text-xs text-amber-400 font-extrabold">
                               {formatColones(item.subtotal)}{" "}
-                              <span className="text-stone-500 font-normal">
+                              <span className="text-[#c9a08c] font-normal">
                                 ({formatColones(item.precio)} c/u)
                               </span>
                             </p>
@@ -1807,7 +1358,7 @@ export default function App() {
 
                           <button
                             onClick={() => removeFromCart(item.id)}
-                            className="p-1.5 text-stone-500 hover:text-red-400 transition-colors"
+                            className="p-1.5 text-[#c9a08c] hover:text-red-400 transition-colors"
                             title="Eliminar producto"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -1815,7 +1366,7 @@ export default function App() {
                         </div>
 
                         <div className="flex items-center justify-between pt-1">
-                          <div className="flex items-center bg-[#121212] rounded-xl border border-stone-700 p-0.5">
+                          <div className="flex items-center bg-[#250b07] rounded-xl border border-[#7d3626] p-0.5">
                             <button
                               onClick={() => updateQuantity(item.id, -1)}
                               className="p-1.5 text-stone-300 hover:text-white"
@@ -1839,7 +1390,7 @@ export default function App() {
                                 editingNoteId === item.id ? null : item.id
                               )
                             }
-                            className="text-xs text-stone-400 hover:text-amber-400 flex items-center gap-1 font-medium"
+                            className="text-xs text-[#e0bfa8] hover:text-amber-400 flex items-center gap-1 font-medium"
                           >
                             <MessageSquarePlus className="w-3.5 h-3.5" />
                             {item.nota ? "Editar nota" : "Agregar nota"}
@@ -1855,7 +1406,7 @@ export default function App() {
                               updateItemNote(item.id, e.target.value)
                             }
                             placeholder="Ej: Sin cebolla, salsa aparte, término medio..."
-                            className="w-full px-3 py-2 rounded-xl bg-[#121212] border border-stone-700 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-amber-500"
+                            className="w-full px-3 py-2 rounded-xl bg-[#250b07] border border-[#7d3626] text-xs text-white placeholder-[#b48a78] focus:outline-none focus:border-amber-500"
                           />
                         )}
                       </div>
@@ -1863,7 +1414,7 @@ export default function App() {
                   </div>
 
                   {/* FORMULARIO DE CHECKOUT */}
-                  <div className="p-4 rounded-2xl bg-[#1E1E1E] border border-stone-800 space-y-4">
+                  <div className="p-4 rounded-2xl bg-[#3a130d] border border-[#6b2a1d] space-y-4">
                     <h3 className="font-extrabold text-sm text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
                       <Info className="w-4 h-4" />
                       Datos para tu Orden
@@ -1879,7 +1430,7 @@ export default function App() {
                         value={customerName}
                         onChange={(e) => setCustomerName(sanitizeTextInput(e.target.value, 60))}
                         placeholder="Ej: Carlos Méndez"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#121212] border border-stone-700 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-amber-500"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#250b07] border border-[#7d3626] text-sm text-white placeholder-[#b48a78] focus:outline-none focus:border-amber-500"
                       />
                     </div>
 
@@ -1915,12 +1466,12 @@ export default function App() {
                               className={`p-2.5 rounded-xl border text-left text-xs font-bold flex items-center gap-2.5 transition-all ${
                                 selected
                                   ? "bg-red-950/70 border-amber-500 text-white"
-                                  : "bg-[#121212] border-stone-800 text-stone-400 hover:text-white"
+                                  : "bg-[#250b07] border-[#6b2a1d] text-[#e0bfa8] hover:text-white"
                               }`}
                             >
                               <IconComp
                                 className={`w-4 h-4 ${
-                                  selected ? "text-amber-400" : "text-stone-500"
+                                  selected ? "text-amber-400" : "text-[#c9a08c]"
                                 }`}
                               />
                               {opt.label}
@@ -1931,7 +1482,7 @@ export default function App() {
                     </div>
 
                     {deliveryMethod === "Envío por App externa" && (
-                      <div className="p-3.5 rounded-xl bg-[#121212] border border-amber-500/40 space-y-3">
+                      <div className="p-3.5 rounded-xl bg-[#250b07] border border-amber-500/40 space-y-3">
                         <p className="text-xs text-stone-300 leading-relaxed">
                           <strong className="text-amber-400">
                             ¿Envías tu propio mensajero?
@@ -1960,7 +1511,7 @@ export default function App() {
                             href="https://m.uber.com/"
                             target="_blank"
                             rel="noopener noreferrer nofollow"
-                            className="py-2 px-2.5 rounded-lg bg-black border border-stone-700 text-white text-[11px] font-bold flex items-center justify-center gap-1 hover:border-amber-400"
+                            className="py-2 px-2.5 rounded-lg bg-black border border-[#7d3626] text-white text-[11px] font-bold flex items-center justify-center gap-1 hover:border-amber-400"
                           >
                             Uber Flash <ExternalLink className="w-3 h-3" />
                           </a>
@@ -1977,7 +1528,7 @@ export default function App() {
                     )}
 
                     {deliveryMethod === "Envío coordinado por el restaurante" && (
-                      <div className="p-3.5 rounded-xl bg-[#121212] border border-amber-500/40">
+                      <div className="p-3.5 rounded-xl bg-[#250b07] border border-amber-500/40">
                         <p className="text-xs text-stone-300 leading-relaxed">
                           <strong className="text-amber-400">Nosotros coordinamos tu envío.</strong>{" "}
                           Indica tu dirección exacta; te confirmamos el costo del envío por WhatsApp según la distancia.
@@ -1996,7 +1547,7 @@ export default function App() {
                           value={customerAddress}
                           onChange={(e) => setCustomerAddress(sanitizeTextInput(e.target.value, 200))}
                           placeholder="Provincia, cantón, señas exactas o pega tu enlace de Google Maps..."
-                          className="w-full px-3.5 py-2 rounded-xl bg-[#121212] border border-stone-700 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-amber-500"
+                          className="w-full px-3.5 py-2 rounded-xl bg-[#250b07] border border-[#7d3626] text-xs text-white placeholder-[#b48a78] focus:outline-none focus:border-amber-500"
                         />
                       </div>
                     )}
@@ -2015,7 +1566,7 @@ export default function App() {
                             className={`py-2 px-2 rounded-xl border text-xs font-bold transition-all ${
                               paymentMethod === metodo
                                 ? "bg-amber-500 text-black border-amber-400"
-                                : "bg-[#121212] text-stone-400 border-stone-800 hover:text-white"
+                                : "bg-[#250b07] text-[#e0bfa8] border-[#6b2a1d] hover:text-white"
                             }`}
                           >
                             {metodo}
@@ -2042,14 +1593,14 @@ export default function App() {
 
             {/* Pie fijo del Drawer con Total y Botón de WhatsApp */}
             {hydratedCart.length > 0 && (
-              <div className="p-4 bg-[#121212] border-t border-stone-800 space-y-3">
+              <div className="p-4 bg-[#250b07] border-t border-[#6b2a1d] space-y-3">
                 {IS_TEST_MODE && (
                   <div className="px-3 py-2 rounded-xl bg-sky-950/70 border border-sky-500/60 text-sky-200 text-xs font-bold text-center">
                     🧪 Modo prueba: el pedido llegará marcado como PEDIDO DE PRUEBA
                   </div>
                 )}
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-stone-400 font-semibold">
+                  <span className="text-xs text-[#e0bfa8] font-semibold">
                     Total a pagar (IVA inc.):
                   </span>
                   <span className="text-xl font-black text-amber-400">
@@ -2064,7 +1615,7 @@ export default function App() {
                   <Send className="w-4 h-4" />
                   Enviar Pedido por WhatsApp
                 </button>
-                <p className="text-[11px] text-center text-stone-400">
+                <p className="text-[11px] text-center text-[#e0bfa8]">
                   Tu pedido llega directo a cocina por WhatsApp al <strong className="text-emerald-400">{CONFIG.TELEFONO_SECUNDARIO}</strong>.
                 </p>
               </div>
