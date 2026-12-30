@@ -180,6 +180,40 @@ const AyudaApps = ({ aviso }) => (
   </div>
 );
 
+const GUIA_APPS = [
+  ["Uber", [
+    "El restaurante ya aparece como punto de partida.",
+    "En “¿A dónde vas?” escribe tu dirección.",
+    "En la lista de opciones elige Flash, el servicio para paquetes."
+  ]],
+  ["inDrive", [
+    "Entra a Entregas. Si se abrió en viajes, búscalo en el menú de la app.",
+    "Toca “Punto de recogida”: trae tu ubicación actual. Bórrala y pega la dirección copiada.",
+    "Escribe tu dirección como destino y ofrece tu precio."
+  ]],
+  ["DiDi", [
+    "Toca Entrega, abajo a la derecha.",
+    "En el punto de recogida borra tu ubicación actual y pega la dirección copiada.",
+    "Escribe tu dirección como destino."
+  ]]
+];
+const GuiaApps = () => (
+  <div className="space-y-2">
+    <h3 className="font-bold text-sm text-white">Qué hacer dentro de cada app</h3>
+    {GUIA_APPS.map(([app, pasos]) => (
+      <details key={app} className="rounded-2xl bg-[#250b07] border border-[#6b2a1d] px-4 py-3">
+        <summary className="cursor-pointer text-sm font-bold text-amber-400">{app}</summary>
+        <ol className="mt-2 list-decimal pl-5 space-y-1.5 text-sm text-stone-300 leading-relaxed">
+          {pasos.map((paso) => <li key={paso}>{paso}</li>)}
+        </ol>
+      </details>
+    ))}
+    <p className="text-xs text-stone-300 leading-relaxed">
+      Antes de confirmar, revisa que el pin de recogida quede en {CONFIG.NOMBRE_RESTAURANTE}.
+    </p>
+  </div>
+);
+
 // Conserva el pedido en esta pestaña si el cliente sale a abrir una app de envío y regresa.
 // Solo guarda producto, cantidad y nota; los precios siempre salen del catálogo.
 const CLAVE_PEDIDO = "delicias-pedido";
@@ -1194,7 +1228,7 @@ export default function App() {
                 Volver al inicio
               </button>
               <span className="text-xs font-bold text-[#e0bfa8]">
-                Logística & Fletes GAM
+                Envíos en la GAM
               </span>
             </div>
 
@@ -1205,7 +1239,7 @@ export default function App() {
                   Envío por App Externa (Costa Rica)
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-black text-white">
-                  Solicita tu envío por Uber Flash, inDrive o DiDi Entrega
+                  Solicita tu envío por Uber Flash, inDrive Entregas o DiDi Entrega
                 </h1>
                 <p className="text-sm text-stone-300 leading-relaxed">
                   Si prefieres enviar un mensajero de tu aplicación favorita a recoger tu pedido en{" "}
@@ -1230,9 +1264,9 @@ export default function App() {
                 </div>
                 <div className="p-4 rounded-2xl bg-[#250b07] border border-[#6b2a1d] space-y-1">
                   <span className="text-amber-400 font-black text-lg">3.</span>
-                  <h3 className="font-bold text-sm text-white">Pide tu flete</h3>
+                  <h3 className="font-bold text-sm text-white">Pide tu envío</h3>
                   <p className="text-xs text-[#e0bfa8]">
-                    Abre Uber Flash, inDrive Fletes o DiDi Entrega y envíanos el enlace del viaje.
+                    Abre Uber Flash, inDrive Entregas o DiDi Entrega y envíanos el enlace del viaje.
                   </p>
                 </div>
               </div>
@@ -1278,7 +1312,7 @@ export default function App() {
                     </div>
                     <div>
                       <h4 className="font-extrabold text-white text-sm group-hover:text-amber-400 transition-colors">
-                        Pedir Uber Flash / Fletes
+                        Pedir Uber Flash
                       </h4>
                       <p className="text-xs text-[#e0bfa8]">
                         Abre con la dirección puesta
@@ -1299,7 +1333,7 @@ export default function App() {
                     </div>
                     <div>
                       <h4 className="font-extrabold text-white text-sm group-hover:text-lime-300 transition-colors">
-                        Pedir inDrive Fletes / Envío
+                        Pedir inDrive Entregas
                       </h4>
                       <p className="text-xs text-stone-300">
                         {SISTEMA === "web" ? "Se pide desde el teléfono" : "Copia la dirección: pégala en la app"}
@@ -1331,6 +1365,7 @@ export default function App() {
                 </a>
               </div>
               <AyudaApps aviso={avisoApp} />
+              <GuiaApps />
             </div>
           </div>
         )}
@@ -1608,7 +1643,7 @@ export default function App() {
                   onClick={() => copiarParaApp("inDrive")}
                             className="py-2 px-2.5 rounded-lg bg-[#1A2E17] border border-lime-500/40 text-lime-300 text-[11px] font-bold flex items-center justify-center gap-1 hover:border-lime-400"
                           >
-                            inDrive Fletes <ExternalLink className="w-3 h-3" />
+                            inDrive Entregas <ExternalLink className="w-3 h-3" />
                           </a>
                           <a
                             {...enlaceApp("didi")}

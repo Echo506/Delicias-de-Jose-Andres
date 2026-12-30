@@ -4,9 +4,9 @@
 // Computadora: sitio web de cada servicio.
 const play = (paquete) => `https://play.google.com/store/apps/details?id=${paquete}`;
 
-const intent = (ruta, esquema, paquete) =>
+const intent = (ruta, esquema, paquete, respaldo = play(paquete)) =>
   `intent://${ruta}#Intent;scheme=${esquema};package=${paquete};` +
-  `S.browser_fallback_url=${encodeURIComponent(play(paquete))};end`;
+  `S.browser_fallback_url=${encodeURIComponent(respaldo)};end`;
 
 // Punto de recogida: la ficha del restaurante en Google Maps.
 const LOCAL = { nombre: "Las Delicias de Jose Andrés", zona: "Desamparados, San José, Costa Rica", lat: 9.8909074, lng: -84.0675273 };
@@ -28,7 +28,8 @@ const UBER_WEB = "https://m.uber.com/go/connect/pickup?pickup=" + encodeURICompo
   provider: "google_places"
 }));
 
-const INDRIVE_APP = encodeURIComponent("indriver://open/client/appcity");
+// Enlace oficial de inDrive para Entregas (hasta 20 kg), tomado de indrive.com/es-cr/delivery.
+const INDRIVE_ENTREGAS = "indriver.onelink.me/5uWP/a6azt8e6";
 
 export const APPS_ENVIO = Object.freeze({
   uber: {
@@ -38,9 +39,9 @@ export const APPS_ENVIO = Object.freeze({
     respaldo: { android: UBER_WEB, ios: UBER_WEB }
   },
   indrive: {
-    web: "https://indrive.com/es-cr",
-    android: intent("open/client/appcity", "indriver", "sinet.startup.inDriver"),
-    ios: `https://indriver.onelink.me/lhG6/?pid=web&is_retargeting=true&deep_link_value=${INDRIVE_APP}&af_dp=${INDRIVE_APP}`,
+    web: "https://indrive.com/es-cr/delivery",
+    android: intent(INDRIVE_ENTREGAS, "https", "sinet.startup.inDriver", `https://${INDRIVE_ENTREGAS}`),
+    ios: `https://${INDRIVE_ENTREGAS}`,
     respaldo: { android: play("sinet.startup.inDriver"), ios: "https://apps.apple.com/cr/app/id780125801" }
   },
   didi: {
