@@ -46,7 +46,7 @@ export const APPS_ENVIO = Object.freeze({
   },
   didi: {
     web: "https://web.didiglobal.com/cr/pasajero/",
-    android: intent("one", "globalOneTravel", "com.didiglobal.passenger"),
+    android: intent("one/delivery", "globalOneTravel", "com.didiglobal.passenger"),
     ios: "globalOneTravel://one",
     respaldo: { android: play("com.didiglobal.passenger"), ios: "https://apps.apple.com/cr/app/id1362398401" }
   }
