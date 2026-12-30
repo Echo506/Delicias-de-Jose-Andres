@@ -71,7 +71,7 @@ const CONFIG = Object.freeze({
   SINPE_NUMERO: "8630-4793",
   MENSAJE_ATENCION: "¡Hola! Quiero hacer un pedido en Las Delicias de Jose Andrés.",
   DIRECCION_RESTAURANTE: "Desamparados, San José, Costa Rica (Plus Code: VWRJ+9X5)",
-  GOOGLE_MAPS_URL: "https://maps.app.goo.gl/mMpW6LnLNyNp2LUC6",
+  GOOGLE_MAPS_URL: "https://www.google.com/maps?cid=7860491142506725682",
   WAZE_URL: "https://waze.com/ul?ll=9.890886,-84.067529&navigate=yes",
   HORARIO: "Lunes a Domingo: 11:30 a.m. - 10:30 p.m.",
   // Mascota oficial fija (public/logo-jose-andres.webp). No se puede cambiar desde el sitio.
