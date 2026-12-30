@@ -174,7 +174,7 @@ const AyudaApps = ({ aviso }) => (
             </a>
           </React.Fragment>
         ))}
-        . En la tienda, toca “Abrir” o “Instalar”.
+        . En la tienda, toca “Abrir” o “Instalar”. Uber en la web trae el restaurante ya puesto; puede pedirte iniciar sesión.
       </p>
     )}
   </div>
@@ -182,8 +182,7 @@ const AyudaApps = ({ aviso }) => (
 
 const GUIA_APPS = [
   ["Uber", [
-    "Regresa al inicio de la app y entra a Envíos.",
-    "Elige Recibir.",
+    "Revisa que esté en Envíos y en Recibir. Si no, búscalos en el inicio de la app.",
     "En el punto de recogida pega la dirección copiada.",
     "Escribe tu dirección como destino."
   ]],
@@ -1318,7 +1317,7 @@ export default function App() {
                         Pedir Uber Flash
                       </h4>
                       <p className="text-xs text-[#e0bfa8]">
-                        Abre con la dirección puesta
+                        {SISTEMA === "android" ? "Copia la dirección: pégala en la app" : "Abre con la dirección puesta"}
                       </p>
                     </div>
                   </div>
