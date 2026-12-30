@@ -52,6 +52,7 @@ import {
 } from 'lucide-react';
 import Portada from './Portada.jsx';
 import Categoria from './Categoria.jsx';
+import { APPS_ENVIO, SISTEMA, enlaceApp } from "./appsEnvio.js";
 
 // ============================================================================
 // 1. CONFIGURACIÓN CENTRALIZADA E INMUTABLE (EDITABLE EN SEGUNDOS)
@@ -150,6 +151,35 @@ const ALLOWED_EXTERNAL_DOMAINS = Object.freeze([
   "indrive.com",
   "www.indrive.com"
 ]);
+
+// En iPhone, el enlace de DiDi solo funciona con la app instalada.
+const DescargarDidi = () => (
+  <p className="text-xs text-stone-300">
+    ¿No tienes DiDi en tu iPhone?{" "}
+    <a href={APPS_ENVIO.didi.tiendaIos} rel="noopener noreferrer nofollow" className="font-bold text-amber-400 underline">
+      Descárgala aquí
+    </a>
+  </p>
+);
+
+// Conserva el pedido en esta pestaña si el cliente sale a abrir una app de envío y regresa.
+// Solo guarda producto, cantidad y nota; los precios siempre salen del catálogo.
+const CLAVE_PEDIDO = "delicias-pedido";
+const leerPedidoGuardado = () => {
+  try {
+    const guardado = JSON.parse(sessionStorage.getItem(CLAVE_PEDIDO) || "[]");
+    if (!Array.isArray(guardado)) return [];
+    return guardado
+      .filter((e) => e && PRODUCT_INDEX.has(e.id) && Number.isInteger(e.cantidad) && e.cantidad > 0)
+      .map((e) => ({
+        id: e.id,
+        cantidad: Math.min(MAX_QUANTITY_PER_ITEM, e.cantidad),
+        nota: sanitizeTextInput(e.nota, 120)
+      }));
+  } catch {
+    return [];
+  }
+};
 
 const MAX_QUANTITY_PER_ITEM = 50;
 const CHECKOUT_COOLDOWN_MS = 5000; // 5 segundos anti-spam
@@ -689,7 +719,14 @@ export default function App() {
   const [selectedCategoryId, setSelectedCategoryId] = useState("hamburguesas");
 
   // Estados del Carrito (Almacena únicamente { id, cantidad, nota }; precios se resuelven desde PRODUCT_INDEX)
-  const [cart, setCart] = useState([]);
+  const [cart, setCart] = useState(leerPedidoGuardado);
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(CLAVE_PEDIDO, JSON.stringify(cart));
+    } catch {
+      // Sin almacenamiento disponible: el pedido sigue funcionando en memoria.
+    }
+  }, [cart]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [recentlyAddedId, setRecentlyAddedId] = useState(null);
   const [editingNoteId, setEditingNoteId] = useState(null);
@@ -1113,7 +1150,7 @@ export default function App() {
         )}
 
         {/* ------------------------------------------------------------------ */}
-        {/* VISTA 4: MÓDULO DEDICADO DE ENVÍOS / FLETES (UBER & INDRIVE)        */}
+        {/* VISTA 4: MÓDULO DEDICADO DE ENVÍOS / FLETES (UBER, INDRIVE, DIDI)   */}
         {/* ------------------------------------------------------------------ */}
         {activeView === "delivery" && (
           <div className="space-y-6 animate-fadeIn max-w-3xl mx-auto">
@@ -1137,7 +1174,7 @@ export default function App() {
                   Envío por App Externa (Costa Rica)
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-black text-white">
-                  Solicita tu envío por Uber Flash o inDrive Fletes
+                  Solicita tu envío por Uber Flash, inDrive o DiDi Entrega
                 </h1>
                 <p className="text-sm text-stone-300 leading-relaxed">
                   Si prefieres enviar un mensajero de tu aplicación favorita a recoger tu pedido en{" "}
@@ -1164,7 +1201,7 @@ export default function App() {
                   <span className="text-amber-400 font-black text-lg">3.</span>
                   <h3 className="font-bold text-sm text-white">Pide tu flete</h3>
                   <p className="text-xs text-[#e0bfa8]">
-                    Abre Uber Flash o inDrive Fletes y envíanos el enlace del viaje.
+                    Abre Uber Flash, inDrive Fletes o DiDi Entrega y envíanos el enlace del viaje.
                   </p>
                 </div>
               </div>
@@ -1196,11 +1233,9 @@ export default function App() {
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
                 <a
-                  href="https://m.uber.com/"
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
+                  {...enlaceApp("uber")}
                   className="p-4 rounded-2xl bg-black hover:bg-stone-900 border border-[#7d3626] flex items-center justify-between group transition-all"
                 >
                   <div className="flex items-center gap-3">
@@ -1212,7 +1247,7 @@ export default function App() {
                         Pedir Uber Flash / Fletes
                       </h4>
                       <p className="text-xs text-[#e0bfa8]">
-                        Abrir plataforma Uber
+                        {SISTEMA === "web" ? "Abrir sitio de Uber" : "Abrir la app de Uber"}
                       </p>
                     </div>
                   </div>
@@ -1220,9 +1255,7 @@ export default function App() {
                 </a>
 
                 <a
-                  href="https://indrive.com/"
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
+                  {...enlaceApp("indrive")}
                   className="p-4 rounded-2xl bg-[#162614] hover:bg-[#1D331A] border border-lime-600/40 flex items-center justify-between group transition-all"
                 >
                   <div className="flex items-center gap-3">
@@ -1234,13 +1267,34 @@ export default function App() {
                         Pedir inDrive Fletes / Envío
                       </h4>
                       <p className="text-xs text-stone-300">
-                        Abrir plataforma inDrive
+                        {SISTEMA === "web" ? "Abrir sitio de inDrive" : "Abrir la app de inDrive"}
                       </p>
                     </div>
                   </div>
                   <ExternalLink className="w-4 h-4 text-lime-300" />
                 </a>
+
+                <a
+                  {...enlaceApp("didi")}
+                  className="p-4 rounded-2xl bg-[#3d1a08] hover:bg-[#4b210b] border border-orange-500/50 flex items-center justify-between group transition-all"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-11 h-11 rounded-xl bg-[#ff5a00] text-black font-black flex items-center justify-center text-sm">
+                      DiDi
+                    </div>
+                    <div>
+                      <h4 className="font-extrabold text-white text-sm group-hover:text-orange-300 transition-colors">
+                        Pedir DiDi Entrega
+                      </h4>
+                      <p className="text-xs text-stone-300">
+                        {SISTEMA === "web" ? "Abrir sitio de DiDi" : "Abrir la app de DiDi"}
+                      </p>
+                    </div>
+                  </div>
+                  <ExternalLink className="w-4 h-4 text-orange-300" />
+                </a>
               </div>
+              {SISTEMA === "ios" && <DescargarDidi />}
             </div>
           </div>
         )}
@@ -1447,7 +1501,7 @@ export default function App() {
                           },
                           {
                             id: "Envío por App externa",
-                            label: "Envío por App externa (Uber / inDrive)",
+                            label: "Envío por App externa (Uber / inDrive / DiDi)",
                             icon: Truck
                           },
                           {
@@ -1508,22 +1562,25 @@ export default function App() {
                         </button>
                         <div className="grid grid-cols-2 gap-2">
                           <a
-                            href="https://m.uber.com/"
-                            target="_blank"
-                            rel="noopener noreferrer nofollow"
+                            {...enlaceApp("uber")}
                             className="py-2 px-2.5 rounded-lg bg-black border border-[#7d3626] text-white text-[11px] font-bold flex items-center justify-center gap-1 hover:border-amber-400"
                           >
                             Uber Flash <ExternalLink className="w-3 h-3" />
                           </a>
                           <a
-                            href="https://indrive.com/"
-                            target="_blank"
-                            rel="noopener noreferrer nofollow"
+                            {...enlaceApp("indrive")}
                             className="py-2 px-2.5 rounded-lg bg-[#1A2E17] border border-lime-500/40 text-lime-300 text-[11px] font-bold flex items-center justify-center gap-1 hover:border-lime-400"
                           >
                             inDrive Fletes <ExternalLink className="w-3 h-3" />
                           </a>
+                          <a
+                            {...enlaceApp("didi")}
+                            className="col-span-2 py-2 px-2.5 rounded-lg bg-[#3d1a08] border border-orange-500/50 text-orange-300 text-[11px] font-bold flex items-center justify-center gap-1 hover:border-orange-400"
+                          >
+                            DiDi Entrega <ExternalLink className="w-3 h-3" />
+                          </a>
                         </div>
+                        {SISTEMA === "ios" && <DescargarDidi />}
                       </div>
                     )}
 
