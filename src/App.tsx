@@ -1262,7 +1262,7 @@ export default function App() {
       {/* ==================================================================== */}
       {/* BOTÓN FLOTANTE INFERIOR PARA MÓVILES                                 */}
       {/* ==================================================================== */}
-      {totalItems > 0 && !isCartOpen && (
+      {totalItems > 0 && !isCartOpen && activeView !== "home" && (
         <div className="fixed bottom-4 inset-x-4 z-30 sm:max-w-md sm:mx-auto">
           <button
             onClick={() => setIsCartOpen(true)}
