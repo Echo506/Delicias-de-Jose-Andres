@@ -53,7 +53,9 @@ export const APPS_ENVIO = Object.freeze({
 
 export const detectarSistema = (nav = typeof navigator === "undefined" ? {} : navigator) => {
   const ua = nav.userAgent || "";
-  if (/android/i.test(ua)) return "android";
+  if (/android/i.test(ua) || nav.userAgentData?.platform === "Android") return "android";
+  // Android en modo "sitio de escritorio" se presenta como Linux, pero con pantalla táctil.
+  if (/linux/i.test(ua) && nav.maxTouchPoints > 1) return "android";
   if (/iphone|ipad|ipod/i.test(ua)) return "ios";
   // El iPad moderno se presenta como Mac, pero con pantalla táctil.
   if (/macintosh/i.test(ua) && nav.maxTouchPoints > 1) return "ios";
