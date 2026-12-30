@@ -147,7 +147,7 @@ export default function Portada({ indice, catalogo, onAdd, reciente, onCategoria
         </div>
         <div>
           <h2>Ven o envía por tu orden</h2>
-          <p>{config.DIRECCION_RESTAURANTE}<br />{config.HORARIO}</p>
+          <p><a href={config.GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer nofollow"><b>{config.NOMBRE_RESTAURANTE}</b><br />{config.DIRECCION_RESTAURANTE}</a><br />{config.HORARIO}</p>
           <div className="botones">
             <a className="btn" href={config.GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer nofollow">Google Maps</a>
             <a className="btn" href={config.WAZE_URL} target="_blank" rel="noopener noreferrer nofollow">Waze</a>

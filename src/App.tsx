@@ -71,9 +71,10 @@ const CONFIG = Object.freeze({
   // Número para pagos por SINPE Móvil.
   SINPE_NUMERO: "8630-4793",
   MENSAJE_ATENCION: "¡Hola! Quiero hacer un pedido en Las Delicias de Jose Andrés.",
-  DIRECCION_RESTAURANTE: "Desamparados, San José, Costa Rica (Plus Code: VWRJ+9X5)",
+  // Igual que en la ficha de Google Maps. Va sin el nombre: los buscadores de las apps no lo encuentran.
+  DIRECCION_RESTAURANTE: "VWRJ+9X Desamparados, San José, Costa Rica",
   GOOGLE_MAPS_URL: "https://www.google.com/maps?cid=7860491142506725682",
-  WAZE_URL: "https://waze.com/ul?ll=9.890886,-84.067529&navigate=yes",
+  WAZE_URL: "https://waze.com/ul?ll=9.8909074,-84.0675273&navigate=yes",
   HORARIO: "Martes a domingo: 11:30 a.m. a 10:30 p.m. Lunes cerrado.",
   // Mascota oficial fija (public/logo-jose-andres.webp). No se puede cambiar desde el sitio.
   LOGO_URL: "./logo-jose-andres.webp",
@@ -860,14 +861,14 @@ export default function App() {
   };
 
   // Copiar dirección del restaurante al portapapeles
-  const handleCopyRestaurantAddress = async () => {
+  const copiarDireccion = async (texto) => {
     try {
-      await navigator.clipboard.writeText(CONFIG.DIRECCION_RESTAURANTE);
+      await navigator.clipboard.writeText(texto);
       setCopiedAddress(true);
       setTimeout(() => setCopiedAddress(false), 2500);
     } catch {
       const textArea = document.createElement("textarea");
-      textArea.value = CONFIG.DIRECCION_RESTAURANTE;
+      textArea.value = texto;
       document.body.appendChild(textArea);
       textArea.select();
       document.execCommand("copy");
@@ -876,6 +877,12 @@ export default function App() {
       setTimeout(() => setCopiedAddress(false), 2500);
     }
   };
+
+  // Para pegar en el buscador de una app de envío.
+  const handleCopyRestaurantAddress = () => copiarDireccion(CONFIG.DIRECCION_RESTAURANTE);
+  // Para enviarla a otra persona: nombre, dirección y enlace a la ficha.
+  const copiarDireccionConEnlace = () =>
+    copiarDireccion(`${CONFIG.NOMBRE_RESTAURANTE}\n${CONFIG.DIRECCION_RESTAURANTE}\n${CONFIG.GOOGLE_MAPS_URL}`);
 
   // inDrive y DiDi no reciben la dirección por enlace: se copia al tocar el botón.
   const copiarParaApp = (app) => {
@@ -1014,7 +1021,7 @@ export default function App() {
             onCategoria={navigateToCategory}
             onEnvio={() => navigateToView("delivery")}
             onCarrito={() => setIsCartOpen(true)}
-            onCopiar={handleCopyRestaurantAddress}
+            onCopiar={copiarDireccionConEnlace}
             copiada={copiedAddress}
           />
         )}
@@ -1236,7 +1243,10 @@ export default function App() {
                     Punto de recogida (Restaurante):
                   </p>
                   <p className="text-sm font-bold text-white">
-                    {CONFIG.DIRECCION_RESTAURANTE}
+                    <a href={CONFIG.GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer nofollow" className="hover:text-amber-300">
+                      <span className="block underline text-amber-400">{CONFIG.NOMBRE_RESTAURANTE}</span>
+                      {CONFIG.DIRECCION_RESTAURANTE}
+                    </a>
                   </p>
                 </div>
                 <button
