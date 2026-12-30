@@ -45,7 +45,7 @@ function Apertura({ doble, onAdd, reciente, onMenu, wa }) {
         <h1 className="titular"><span className="t1">Se arma</span> <span className="t2">para ti</span></h1>
         <Escenario def={PRODUCTOS["burg-doble"]} objetivo={e} caida llena={estrecho() ? [0.86, 0.42] : [0.38, 0.55]} llenaE={estrecho() ? [0.62, 0.8] : [0.36, 0.84]} centro={estrecho() ? [0.5, 0.47] : [0.5, 0.53]} alt="Hamburguesa Doble Queso que se arma y se desarma: pan, lechuga, tomate, doble carne, doble queso, tocineta y pepinillos" />
         <div className="ap-pie">
-          <p>Hamburguesas, tacos, quesadillas y parrilla en Desamparados. Todos los días, de 11:30 a.m. a 10:30 p.m.</p>
+          <p>Hamburguesas, tacos, quesadillas y parrilla en Desamparados. De martes a domingo, de 11:30 a.m. a 10:30 p.m.</p>
           <div className="botones"><button type="button" className="btn" onClick={onMenu}>Ver el menú</button><a className="btn claro" href={wa} target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a></div>
         </div>
         <div className="ap-fin">

@@ -73,7 +73,7 @@ const CONFIG = Object.freeze({
   DIRECCION_RESTAURANTE: "Desamparados, San José, Costa Rica (Plus Code: VWRJ+9X5)",
   GOOGLE_MAPS_URL: "https://www.google.com/maps?cid=7860491142506725682",
   WAZE_URL: "https://waze.com/ul?ll=9.890886,-84.067529&navigate=yes",
-  HORARIO: "Lunes a Domingo: 11:30 a.m. - 10:30 p.m.",
+  HORARIO: "Martes a domingo: 11:30 a.m. a 10:30 p.m. Lunes cerrado.",
   // Mascota oficial fija (public/logo-jose-andres.webp). No se puede cambiar desde el sitio.
   LOGO_URL: "./logo-jose-andres.webp",
   FLYERS: Object.freeze([
