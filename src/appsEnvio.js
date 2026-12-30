@@ -8,24 +8,46 @@ const intent = (ruta, esquema, paquete) =>
   `intent://${ruta}#Intent;scheme=${esquema};package=${paquete};` +
   `S.browser_fallback_url=${encodeURIComponent(play(paquete))};end`;
 
+// Punto de recogida: la ficha del restaurante en Google Maps.
+const LOCAL = { nombre: "Las Delicias de Jose Andrés", zona: "Desamparados, San José, Costa Rica", lat: 9.8909074, lng: -84.0675273 };
+const UBER_RECOGIDA = [
+  ["action", "setPickup"],
+  ["pickup[latitude]", LOCAL.lat],
+  ["pickup[longitude]", LOCAL.lng],
+  ["pickup[nickname]", LOCAL.nombre],
+  ["pickup[formatted_address]", LOCAL.zona]
+].map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join("&");
+// Uber en la web, servicio de envíos, con el restaurante ya puesto. Sin el "id" lo cambia por un negocio vecino.
+const UBER_WEB = "https://m.uber.com/go/connect/pickup?pickup=" + encodeURIComponent(JSON.stringify({
+  addressLine1: LOCAL.nombre,
+  addressLine2: LOCAL.zona,
+  id: "ChIJae5Dm5TjoI8RMsE3JQwTFm0",
+  source: "SEARCH",
+  latitude: LOCAL.lat,
+  longitude: LOCAL.lng,
+  provider: "google_places"
+}));
+
 const INDRIVE_APP = encodeURIComponent("indriver://open/client/appcity");
 
 export const APPS_ENVIO = Object.freeze({
   uber: {
-    web: "https://m.uber.com/",
-    android: intent("m.uber.com/ul/", "https", "com.ubercab"),
-    ios: "https://m.uber.com/ul"
+    web: UBER_WEB,
+    android: intent(`?${UBER_RECOGIDA}`, "uber", "com.ubercab"),
+    ios: `https://m.uber.com/ul?${UBER_RECOGIDA}`,
+    respaldo: { android: UBER_WEB, ios: UBER_WEB }
   },
   indrive: {
     web: "https://indrive.com/es-cr",
     android: intent("open/client/appcity", "indriver", "sinet.startup.inDriver"),
-    ios: `https://indriver.onelink.me/lhG6/?pid=web&is_retargeting=true&deep_link_value=${INDRIVE_APP}&af_dp=${INDRIVE_APP}`
+    ios: `https://indriver.onelink.me/lhG6/?pid=web&is_retargeting=true&deep_link_value=${INDRIVE_APP}&af_dp=${INDRIVE_APP}`,
+    respaldo: { android: play("sinet.startup.inDriver"), ios: "https://apps.apple.com/cr/app/id780125801" }
   },
   didi: {
     web: "https://web.didiglobal.com/cr/pasajero/",
     android: intent("one", "globalOneTravel", "com.didiglobal.passenger"),
     ios: "globalOneTravel://one",
-    tiendaIos: "https://apps.apple.com/cr/app/id1362398401"
+    respaldo: { android: play("com.didiglobal.passenger"), ios: "https://apps.apple.com/cr/app/id1362398401" }
   }
 });
 

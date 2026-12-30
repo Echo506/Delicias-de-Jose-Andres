@@ -152,14 +152,31 @@ const ALLOWED_EXTERNAL_DOMAINS = Object.freeze([
   "www.indrive.com"
 ]);
 
-// En iPhone, el enlace de DiDi solo funciona con la app instalada.
-const DescargarDidi = () => (
-  <p className="text-xs text-stone-300">
-    ¿No tienes DiDi en tu iPhone?{" "}
-    <a href={APPS_ENVIO.didi.tiendaIos} rel="noopener noreferrer nofollow" className="font-bold text-amber-400 underline">
-      Descárgala aquí
-    </a>
-  </p>
+// Salida para navegadores que bloquean el salto a las apps (por ejemplo, el de Facebook o Instagram).
+const AyudaApps = ({ aviso }) => (
+  <div className="space-y-1.5 text-xs text-stone-300 leading-relaxed">
+    {aviso && (
+      <p role="status" className="font-bold text-amber-400">
+        Dirección copiada. En {aviso}, pégala como punto de recogida y revisa el pin en el mapa.
+      </p>
+    )}
+    {SISTEMA === "web" ? (
+      <p>Uber abre con el restaurante ya puesto como recogida. inDrive y DiDi se piden desde el teléfono.</p>
+    ) : (
+      <p>
+        ¿No se abrió la app? Prueba aquí:{" "}
+        {[["uber", "Uber en la web"], ["indrive", "inDrive"], ["didi", "DiDi"]].map(([app, texto], n) => (
+          <React.Fragment key={app}>
+            {n > 0 && ", "}
+            <a href={APPS_ENVIO[app].respaldo[SISTEMA]} target="_blank" rel="noopener noreferrer nofollow" className="font-bold text-amber-400 underline">
+              {texto}
+            </a>
+          </React.Fragment>
+        ))}
+        . En la tienda, toca “Abrir”.
+      </p>
+    )}
+  </div>
 );
 
 // Conserva el pedido en esta pestaña si el cliente sale a abrir una app de envío y regresa.
@@ -743,6 +760,7 @@ export default function App() {
   const [selectedFlyerIndex, setSelectedFlyerIndex] = useState(0);
   const [flyerZoomed, setFlyerZoomed] = useState(false);
   const [copiedAddress, setCopiedAddress] = useState(false);
+  const [avisoApp, setAvisoApp] = useState("");
 
   // Hidratación segura del carrito cruzando contra el catálogo inmutable PRODUCT_INDEX
   const hydratedCart = useMemo(() => {
@@ -857,6 +875,12 @@ export default function App() {
       setCopiedAddress(true);
       setTimeout(() => setCopiedAddress(false), 2500);
     }
+  };
+
+  // inDrive y DiDi no reciben la dirección por enlace: se copia al tocar el botón.
+  const copiarParaApp = (app) => {
+    handleCopyRestaurantAddress();
+    setAvisoApp(app);
   };
 
   // Checkout protegido con sanitización, validación de lista blanca y rate limiting anti-spam
@@ -1247,7 +1271,7 @@ export default function App() {
                         Pedir Uber Flash / Fletes
                       </h4>
                       <p className="text-xs text-[#e0bfa8]">
-                        {SISTEMA === "web" ? "Abrir sitio de Uber" : "Abrir la app de Uber"}
+                        Abre con la dirección puesta
                       </p>
                     </div>
                   </div>
@@ -1256,6 +1280,7 @@ export default function App() {
 
                 <a
                   {...enlaceApp("indrive")}
+                  onClick={() => copiarParaApp("inDrive")}
                   className="p-4 rounded-2xl bg-[#162614] hover:bg-[#1D331A] border border-lime-600/40 flex items-center justify-between group transition-all"
                 >
                   <div className="flex items-center gap-3">
@@ -1267,7 +1292,7 @@ export default function App() {
                         Pedir inDrive Fletes / Envío
                       </h4>
                       <p className="text-xs text-stone-300">
-                        {SISTEMA === "web" ? "Abrir sitio de inDrive" : "Abrir la app de inDrive"}
+                        {SISTEMA === "web" ? "Se pide desde el teléfono" : "Copia la dirección y abre la app"}
                       </p>
                     </div>
                   </div>
@@ -1276,6 +1301,7 @@ export default function App() {
 
                 <a
                   {...enlaceApp("didi")}
+                  onClick={() => copiarParaApp("DiDi")}
                   className="p-4 rounded-2xl bg-[#3d1a08] hover:bg-[#4b210b] border border-orange-500/50 flex items-center justify-between group transition-all"
                 >
                   <div className="flex items-center gap-3">
@@ -1287,14 +1313,14 @@ export default function App() {
                         Pedir DiDi Entrega
                       </h4>
                       <p className="text-xs text-stone-300">
-                        {SISTEMA === "web" ? "Abrir sitio de DiDi" : "Abrir la app de DiDi"}
+                        {SISTEMA === "web" ? "Se pide desde el teléfono" : "Copia la dirección y abre la app"}
                       </p>
                     </div>
                   </div>
                   <ExternalLink className="w-4 h-4 text-orange-300" />
                 </a>
               </div>
-              {SISTEMA === "ios" && <DescargarDidi />}
+              <AyudaApps aviso={avisoApp} />
             </div>
           </div>
         )}
@@ -1569,18 +1595,20 @@ export default function App() {
                           </a>
                           <a
                             {...enlaceApp("indrive")}
+                  onClick={() => copiarParaApp("inDrive")}
                             className="py-2 px-2.5 rounded-lg bg-[#1A2E17] border border-lime-500/40 text-lime-300 text-[11px] font-bold flex items-center justify-center gap-1 hover:border-lime-400"
                           >
                             inDrive Fletes <ExternalLink className="w-3 h-3" />
                           </a>
                           <a
                             {...enlaceApp("didi")}
+                  onClick={() => copiarParaApp("DiDi")}
                             className="col-span-2 py-2 px-2.5 rounded-lg bg-[#3d1a08] border border-orange-500/50 text-orange-300 text-[11px] font-bold flex items-center justify-center gap-1 hover:border-orange-400"
                           >
                             DiDi Entrega <ExternalLink className="w-3 h-3" />
                           </a>
                         </div>
-                        {SISTEMA === "ios" && <DescargarDidi />}
+                        <AyudaApps aviso={avisoApp} />
                       </div>
                     )}
 
