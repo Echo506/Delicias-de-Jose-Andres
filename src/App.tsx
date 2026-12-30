@@ -182,9 +182,10 @@ const AyudaApps = ({ aviso }) => (
 
 const GUIA_APPS = [
   ["Uber", [
-    "El restaurante ya aparece como punto de partida.",
-    "En “¿A dónde vas?” escribe tu dirección.",
-    "En la lista de opciones elige Flash, el servicio para paquetes."
+    "Regresa al inicio de la app y entra a Envíos.",
+    "Elige Recibir.",
+    "En el punto de recogida pega la dirección copiada.",
+    "Escribe tu dirección como destino."
   ]],
   ["inDrive", [
     "Entra a Entregas. Si se abrió en viajes, búscalo en el menú de la app.",
@@ -193,6 +194,7 @@ const GUIA_APPS = [
   ]],
   ["DiDi", [
     "Toca Entrega, abajo a la derecha.",
+    "Elige Recibir.",
     "En el punto de recogida borra tu ubicación actual y pega la dirección copiada.",
     "Escribe tu dirección como destino."
   ]]
@@ -1304,6 +1306,7 @@ export default function App() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
                 <a
                   {...enlaceApp("uber")}
+                  onClick={() => SISTEMA !== "web" && copiarParaApp("Uber")}
                   className="p-4 rounded-2xl bg-black hover:bg-stone-900 border border-[#7d3626] flex items-center justify-between group transition-all"
                 >
                   <div className="flex items-center gap-3">
@@ -1634,6 +1637,7 @@ export default function App() {
                         <div className="grid grid-cols-2 gap-2">
                           <a
                             {...enlaceApp("uber")}
+                  onClick={() => SISTEMA !== "web" && copiarParaApp("Uber")}
                             className="py-2 px-2.5 rounded-lg bg-black border border-[#7d3626] text-white text-[11px] font-bold flex items-center justify-center gap-1 hover:border-amber-400"
                           >
                             Uber Flash <ExternalLink className="w-3 h-3" />
