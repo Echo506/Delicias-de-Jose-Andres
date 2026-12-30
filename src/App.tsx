@@ -174,7 +174,7 @@ const AyudaApps = ({ aviso }) => (
             </a>
           </React.Fragment>
         ))}
-        . En la tienda, toca “Abrir”.
+        . En la tienda, toca “Abrir” o “Instalar”.
       </p>
     )}
   </div>
@@ -1302,7 +1302,7 @@ export default function App() {
                         Pedir inDrive Fletes / Envío
                       </h4>
                       <p className="text-xs text-stone-300">
-                        {SISTEMA === "web" ? "Se pide desde el teléfono" : "Copia la dirección y abre la app"}
+                        {SISTEMA === "web" ? "Se pide desde el teléfono" : "Copia la dirección: pégala en la app"}
                       </p>
                     </div>
                   </div>
@@ -1323,7 +1323,7 @@ export default function App() {
                         Pedir DiDi Entrega
                       </h4>
                       <p className="text-xs text-stone-300">
-                        {SISTEMA === "web" ? "Se pide desde el teléfono" : "Copia la dirección y abre la app"}
+                        {SISTEMA === "web" ? "Se pide desde el teléfono" : "Copia la dirección: pégala en la app"}
                       </p>
                     </div>
                   </div>
