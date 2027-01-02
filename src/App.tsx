@@ -406,13 +406,13 @@ const CATALOGO = deepFreeze([
             id: "taco-frito-maiz",
             nombre: "Tacos Fritos de Maíz",
             precio: 3900,
-            descripcion: "Prensadas de maíz crujientes rellenas de carne mechada, repollo fresco, natilla y salsas."
+            descripcion: "Orden de 3 tacos. Prensadas de maíz crujientes rellenas de carne mechada, repollo fresco, natilla y salsas."
           },
           {
             id: "taco-frito-harina",
             nombre: "Tacos Fritos de Harina",
             precio: 3600,
-            descripcion: "Prensadas de trigo fritas crujientes, carne o pollo desmechado, repollo, natilla y salsa."
+            descripcion: "Orden de 3 tacos. Prensadas de trigo fritas crujientes, carne o pollo desmechado, repollo, natilla y salsa."
           },
           {
             id: "taco-alambre",
